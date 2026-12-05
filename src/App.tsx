@@ -155,6 +155,7 @@ function App() {
     setQuestion("");
   }
 
+  
   function renderPage() {
     switch (page) {
       case "Dashboard":
