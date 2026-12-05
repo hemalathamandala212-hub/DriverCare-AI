@@ -271,19 +271,51 @@ function App() {
           />
         );
 
-      case "Health Care":
-        return (
-          <PageContent
-            title="Take care of your health."
-            intro="Access health information and discover healthcare options."
-            items={[
-              ["Medical Facilities", "Find hospitals and clinics in your area."],
-              ["Health Checkups", "Learn about preventive health checkups."],
-              ["Mental Wellbeing", "Explore mental wellness and support resources."],
-              ["Health Awareness", "Learn about healthy habits and prevention."]
-            ]}
-          />
-        );
+      
+
+case "Health Care":
+  return (
+    <PageContent
+      title="A healthy driver. A healthier journey."
+      intro="Supporting drivers with health awareness, preventive care and access to medical information."
+      items={[
+        [
+          "Medical Facilities",
+          "Find information about hospitals, clinics and healthcare centres."
+        ],
+        [
+          "Preventive Health Checkups",
+          "Understand routine health checkups and early health awareness."
+        ],
+        [
+          "Mental Wellbeing",
+          "Explore stress management, emotional wellbeing and support resources."
+        ],
+        [
+          "Nutrition & Healthy Living",
+          "Learn about balanced nutrition, hydration and healthy daily habits."
+        ],
+        [
+          "Eye & Vision Care",
+          "Understand the importance of regular vision checkups."
+        ],
+        [
+          "Occupational Health Awareness",
+          "Learn about common health concerns associated with long working hours."
+        ],
+        [
+          "Health Insurance Awareness",
+          "Understand health insurance options and healthcare coverage."
+        ],
+        [
+          "Medical Emergency Guidance",
+          "Learn how to identify emergencies and contact appropriate medical services."
+        ]
+      ]}
+    />
+  );
+        
+        
 
       case "Rest & Sleep":
         return (
