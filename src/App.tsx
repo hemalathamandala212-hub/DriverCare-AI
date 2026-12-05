@@ -2947,17 +2947,18 @@ case "Benefits": {
                   ).length
                 }/{applicationItems.length}
               </p>
-
               <a
-                href="https://services.india.gov.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="primary-btn"
-              >
-                Explore Government Services
-              </a>
-            </section>
-          )}
+  href="https://www.india.gov.in/services"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="primary-btn"
+>
+  Explore Government Services
+  <ArrowUpRight size={18} />
+</a>
+</section>
+)}
+              
 
           <section className="feature-card">
             <h3>Important Benefits Disclaimer</h3>
