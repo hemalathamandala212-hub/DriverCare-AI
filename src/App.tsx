@@ -1,10 +1,28 @@
 import { useState } from "react";
 import {
-  HeartHandshake, Home, Users, HeartPulse,Heart, Moon,
-  Wallet, BriefcaseBusiness, ShieldCheck, FileText,
-  Sparkles, Menu, X, Plus, CarFront, MapPin,
-  ArrowUpRight, ArrowDownRight, Stethoscope,
-  Clock, GraduationCap, Bell, Search
+  HeartHandshake,
+  Home,
+  Users,
+  HeartPulse,
+  Heart,
+  Moon,
+  Wallet,
+  BriefcaseBusiness,
+  ShieldCheck,
+  FileText,
+  Sparkles,
+  Menu,
+  X,
+  Plus,
+  CarFront,
+  MapPin,
+  ArrowUpRight,
+  ArrowDownRight,
+  Stethoscope,
+  Clock,
+  GraduationCap,
+  Bell,
+  Search
 } from "lucide-react";
 
 type Page =
@@ -101,9 +119,8 @@ function App() {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
 
-  function addTransaction(e: React.FormEvent) {
+  function addTransaction(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-
     const value = Number(amount);
 
     if (!Number.isFinite(value) || value <= 0) return;
@@ -118,7 +135,7 @@ function App() {
     setShowForm(false);
   }
 
-  function askAssistant(e: React.FormEvent) {
+  function askAssistant(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (!question.trim()) return;
@@ -126,6 +143,7 @@ function App() {
     setAnswer(
       "Thank you for contacting DriverCare AI. Please explore our Family Care, Health Care, Rest & Sleep and Benefits sections. This starter assistant is not connected to live AI services. Always verify important information with official organisations."
     );
+
     setQuestion("");
   }
 
@@ -168,6 +186,7 @@ function App() {
             <div className="feature-grid">
               {features.map(item => {
                 const Icon = item.icon;
+
                 return (
                   <button
                     className="feature-card"
@@ -190,21 +209,9 @@ function App() {
             </div>
 
             <div className="stats-grid">
-              <Stat
-                title="Total Income"
-                value={income}
-                icon={ArrowDownRight}
-              />
-              <Stat
-                title="Total Expenses"
-                value={expenses}
-                icon={ArrowUpRight}
-              />
-              <Stat
-                title="Remaining"
-                value={income - expenses}
-                icon={Wallet}
-              />
+              <Stat title="Total Income" value={income} icon={ArrowDownRight} />
+              <Stat title="Total Expenses" value={expenses} icon={ArrowUpRight} />
+              <Stat title="Remaining" value={income - expenses} icon={Wallet} />
             </div>
 
             <button
@@ -349,7 +356,9 @@ function App() {
                 onChange={e => setQuestion(e.target.value)}
                 placeholder="Ask about driver benefits, health, rest..."
               />
-              <button className="primary-btn">Ask AI</button>
+              <button className="primary-btn" type="submit">
+                Ask AI
+              </button>
             </form>
 
             {answer && <div className="answer">{answer}</div>}
@@ -370,7 +379,11 @@ function App() {
             <h2>DriverCare <span>AI</span></h2>
             <small>Care Beyond the Road.</small>
           </div>
-          <button className="close-menu" onClick={() => setMenu(false)}>
+          <button
+            className="close-menu"
+            onClick={() => setMenu(false)}
+            aria-label="Close menu"
+          >
             <X />
           </button>
         </div>
@@ -387,6 +400,7 @@ function App() {
 
         {navigation.map(item => {
           const Icon = item.icon;
+
           return (
             <button
               key={item.name}
@@ -408,17 +422,25 @@ function App() {
         </div>
       </aside>
 
-      {menu && <div className="overlay" onClick={() => setMenu(false)} />}
+      {menu && (
+        <div className="overlay" onClick={() => setMenu(false)} />
+      )}
 
       <main className="main">
         <header className="topbar">
-          <button className="menu-btn" onClick={() => setMenu(true)}>
+          <button
+            className="menu-btn"
+            onClick={() => setMenu(true)}
+            aria-label="Open menu"
+          >
             <Menu />
           </button>
+
           <div className="search">
             <Search size={17} />
             <span>Welcome to DriverCare AI</span>
           </div>
+
           <button className="notification" aria-label="Notifications">
             <Bell />
           </button>
@@ -430,7 +452,9 @@ function App() {
               <h1>{page}</h1>
               <p>{descriptions[page]}</p>
             </div>
-            <span className="location"><MapPin size={15}/> India</span>
+            <span className="location">
+              <MapPin size={15} /> India
+            </span>
           </div>
 
           {renderPage()}
@@ -442,6 +466,14 @@ function App() {
         </div>
       </main>
 
+      {menu && (
+        <div
+          className="overlay"
+          onClick={() => setMenu(false)}
+          aria-hidden="true"
+        />
+      )}
+
       {showForm && (
         <div className="modal-overlay">
           <form className="modal" onSubmit={addTransaction}>
@@ -449,17 +481,23 @@ function App() {
               type="button"
               className="modal-close"
               onClick={() => setShowForm(false)}
+              aria-label="Close transaction form"
             >
               <X />
             </button>
+
             <h2>Add transaction</h2>
+
             <select
               value={kind}
-              onChange={e => setKind(e.target.value as "income" | "expense")}
+              onChange={e =>
+                setKind(e.target.value as "income" | "expense")
+              }
             >
               <option value="income">Income</option>
               <option value="expense">Expense</option>
             </select>
+
             <input
               type="number"
               min="1"
@@ -468,7 +506,11 @@ function App() {
               placeholder="Amount in ₹"
               required
             />
-            <button className="primary-btn">Save transaction</button>
+
+            <button className="primary-btn" type="submit">
+              Save transaction
+            </button>
+
             <small>Demo data is held in this page session only.</small>
           </form>
         </div>
@@ -527,3 +569,4 @@ function PageContent({
 }
 
 export default App;
+  
