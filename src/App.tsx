@@ -1,0 +1,529 @@
+import { useState } from "react";
+import {
+  HeartHandshake, Home, Users, HeartPulse, Moon,
+  Wallet, BriefcaseBusiness, ShieldCheck, FileText,
+  Sparkles, Menu, X, Plus, CarFront, MapPin,
+  ArrowUpRight, ArrowDownRight, Stethoscope,
+  Clock, GraduationCap, Bell, Search
+} from "lucide-react";
+
+type Page =
+  | "Dashboard"
+  | "Family Care"
+  | "Health Care"
+  | "Rest & Sleep"
+  | "Income"
+  | "Jobs"
+  | "Benefits"
+  | "Documents"
+  | "Safety"
+  | "AI Assistant";
+
+const navigation = [
+  { name: "Dashboard", icon: Home },
+  { name: "Family Care", icon: Users },
+  { name: "Health Care", icon: HeartPulse },
+  { name: "Rest & Sleep", icon: Moon },
+  { name: "Income", icon: Wallet },
+  { name: "Jobs", icon: BriefcaseBusiness },
+  { name: "Benefits", icon: HeartHandshake },
+  { name: "Documents", icon: FileText },
+  { name: "Safety", icon: ShieldCheck },
+  { name: "AI Assistant", icon: Sparkles }
+] as const;
+
+const descriptions: Record<Page, string> = {
+  Dashboard: "Your wellbeing matters, on the road and at home.",
+  "Family Care": "Supporting drivers and the families who depend on them.",
+  "Health Care": "Your health deserves attention and care.",
+  "Rest & Sleep": "A rested driver is a safer driver.",
+  Income: "Manage your earnings and everyday expenses.",
+  Jobs: "Discover new employment opportunities.",
+  Benefits: "Explore welfare and government support information.",
+  Documents: "Keep your important vehicle documents organised.",
+  Safety: "Your safety is our priority.",
+  "AI Assistant": "Your personal DriverCare information guide."
+};
+
+const features = [
+  {
+    title: "Family Welfare",
+    description: "Education, family support and welfare resources.",
+    icon: Users,
+    page: "Family Care" as Page,
+    color: "green"
+  },
+  {
+    title: "Health Support",
+    description: "Healthcare information and nearby medical facilities.",
+    icon: Stethoscope,
+    page: "Health Care" as Page,
+    color: "blue"
+  },
+  {
+    title: "Rest & Sleep",
+    description: "Discover rest facilities and learn about fatigue.",
+    icon: Moon,
+    page: "Rest & Sleep" as Page,
+    color: "purple"
+  },
+  {
+    title: "Income Management",
+    description: "Record earnings, fuel and maintenance expenses.",
+    icon: Wallet,
+    page: "Income" as Page,
+    color: "orange"
+  },
+  {
+    title: "Employment",
+    description: "Explore driver job opportunities.",
+    icon: BriefcaseBusiness,
+    page: "Jobs" as Page,
+    color: "blue"
+  },
+  {
+    title: "Government Benefits",
+    description: "Discover verified welfare scheme information.",
+    icon: HeartHandshake,
+    page: "Benefits" as Page,
+    color: "green"
+  }
+];
+
+function App() {
+  const [page, setPage] = useState<Page>("Dashboard");
+  const [menu, setMenu] = useState(false);
+  const [income, setIncome] = useState(0);
+  const [expenses, setExpenses] = useState(0);
+  const [showForm, setShowForm] = useState(false);
+  const [amount, setAmount] = useState("");
+  const [kind, setKind] = useState<"income" | "expense">("income");
+  const [question, setQuestion] = useState("");
+  const [answer, setAnswer] = useState("");
+
+  function addTransaction(e: React.FormEvent) {
+    e.preventDefault();
+
+    const value = Number(amount);
+
+    if (!Number.isFinite(value) || value <= 0) return;
+
+    if (kind === "income") {
+      setIncome(old => old + value);
+    } else {
+      setExpenses(old => old + value);
+    }
+
+    setAmount("");
+    setShowForm(false);
+  }
+
+  function askAssistant(e: React.FormEvent) {
+    e.preventDefault();
+
+    if (!question.trim()) return;
+
+    setAnswer(
+      "Thank you for contacting DriverCare AI. Please explore our Family Care, Health Care, Rest & Sleep and Benefits sections. This starter assistant is not connected to live AI services. Always verify important information with official organisations."
+    );
+    setQuestion("");
+  }
+
+  function renderPage() {
+    switch (page) {
+      case "Dashboard":
+        return (
+          <>
+            <section className="hero">
+              <div>
+                <span className="tagline">
+                  <HeartHandshake size={17} /> CARE BEYOND THE ROAD
+                </span>
+                <h2>
+                  You care for every journey.
+                  <span> Let us care for you.</span>
+                </h2>
+                <p>
+                  Your health, rest, family and livelihood
+                  deserve attention too.
+                </p>
+                <button
+                  className="primary-btn"
+                  onClick={() => setPage("Family Care")}
+                >
+                  Explore Family Care →
+                </button>
+              </div>
+              <div className="hero-icon">
+                <CarFront size={100} />
+                <HeartHandshake size={45} />
+              </div>
+            </section>
+
+            <div className="section-heading">
+              <h2>Our Care Services</h2>
+              <p>Everything a driver and family needs in one place.</p>
+            </div>
+
+            <div className="feature-grid">
+              {features.map(item => {
+                const Icon = item.icon;
+                return (
+                  <button
+                    className="feature-card"
+                    key={item.title}
+                    onClick={() => setPage(item.page)}
+                  >
+                    <div className={`feature-icon ${item.color}`}>
+                      <Icon size={25} />
+                    </div>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                    <span className="learn-more">Explore →</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="section-heading">
+              <h2>Your Financial Overview</h2>
+            </div>
+
+            <div className="stats-grid">
+              <Stat
+                title="Total Income"
+                value={income}
+                icon={ArrowDownRight}
+              />
+              <Stat
+                title="Total Expenses"
+                value={expenses}
+                icon={ArrowUpRight}
+              />
+              <Stat
+                title="Remaining"
+                value={income - expenses}
+                icon={Wallet}
+              />
+            </div>
+
+            <button
+              className="primary-btn add-btn"
+              onClick={() => setShowForm(true)}
+            >
+              <Plus size={18} /> Add Income / Expense
+            </button>
+          </>
+        );
+
+      case "Family Care":
+        return (
+          <PageContent
+            title="Your family matters."
+            intro="Behind every driver is a family with hopes, responsibilities and dreams."
+            items={[
+              ["Education Support", "Explore scholarships and education assistance."],
+              ["Family Welfare", "Discover verified family welfare resources."],
+              ["Emergency Contacts", "Prepare trusted family emergency contacts."],
+              ["Financial Planning", "Find basic household budgeting resources."]
+            ]}
+          />
+        );
+
+      case "Health Care":
+        return (
+          <PageContent
+            title="Take care of your health."
+            intro="Access health information and discover healthcare options."
+            items={[
+              ["Medical Facilities", "Find hospitals and clinics in your area."],
+              ["Health Checkups", "Learn about preventive health checkups."],
+              ["Mental Wellbeing", "Explore mental wellness and support resources."],
+              ["Health Awareness", "Learn about healthy habits and prevention."]
+            ]}
+          />
+        );
+
+      case "Rest & Sleep":
+        return (
+          <PageContent
+            title="Rest is not a luxury. It is a necessity."
+            intro="Every driver deserves a safe place to rest and recover."
+            items={[
+              ["Rest Facilities", "Discover verified rest facilities."],
+              ["Clean Washrooms", "Find clean and accessible facilities."],
+              ["Sleep Awareness", "Understand the importance of adequate sleep."],
+              ["Break Planning", "Plan safe breaks during journeys."]
+            ]}
+          />
+        );
+
+      case "Income":
+        return (
+          <>
+            <PageContent
+              title="Your work. Your earnings."
+              intro="Understand your income and manage daily expenses."
+              items={[
+                ["Income Tracker", `Recorded income: ₹${income}`],
+                ["Expense Tracker", `Recorded expenses: ₹${expenses}`],
+                ["Savings", "Build better financial awareness."],
+                ["Financial Education", "Learn about budgeting and savings."]
+              ]}
+            />
+            <button
+              className="primary-btn"
+              onClick={() => setShowForm(true)}
+            >
+              <Plus size={18} /> Add Transaction
+            </button>
+          </>
+        );
+
+      case "Jobs":
+        return (
+          <PageContent
+            title="Better opportunities for every driver."
+            intro="Find employment opportunities from verified employers."
+            items={[
+              ["Taxi Driver Jobs", "Explore professional taxi driving opportunities."],
+              ["Truck Driver Jobs", "Explore logistics and transport careers."],
+              ["Delivery Jobs", "Explore delivery opportunities."],
+              ["Skill Development", "Improve professional driving skills."]
+            ]}
+          />
+        );
+
+      case "Benefits":
+        return (
+          <PageContent
+            title="You deserve access to benefits."
+            intro="Find welfare information and official government resources."
+            items={[
+              ["Central Schemes", "Explore verified central government schemes."],
+              ["State Schemes", "Discover state-level welfare information."],
+              ["Insurance Information", "Understand available insurance options."],
+              ["Eligibility Guidance", "Understand requirements and documents."]
+            ]}
+          />
+        );
+
+      case "Documents":
+        return (
+          <PageContent
+            title="Your documents, organised."
+            intro="Keep track of important vehicle and driving documents."
+            items={[
+              ["Driving Licence", "Track licence validity."],
+              ["Vehicle Insurance", "Remember insurance renewal dates."],
+              ["PUC Certificate", "Track pollution certificate validity."],
+              ["Vehicle Registration", "Keep registration information organised."]
+            ]}
+          />
+        );
+
+      case "Safety":
+        return (
+          <PageContent
+            title="Every driver's safety matters."
+            intro="Prepare before emergencies happen."
+            items={[
+              ["Emergency Contacts", "Organise trusted emergency contacts."],
+              ["Roadside Assistance", "Find verified roadside assistance providers."],
+              ["Hospital Discovery", "Find nearby medical facilities."],
+              ["Road Safety", "Learn safe driving practices."]
+            ]}
+          />
+        );
+
+      case "AI Assistant":
+        return (
+          <div className="assistant-box">
+            <Sparkles size={35} />
+            <h2>DriverCare AI Assistant</h2>
+            <p>How can I help you today?</p>
+
+            <form onSubmit={askAssistant}>
+              <input
+                value={question}
+                onChange={e => setQuestion(e.target.value)}
+                placeholder="Ask about driver benefits, health, rest..."
+              />
+              <button className="primary-btn">Ask AI</button>
+            </form>
+
+            {answer && <div className="answer">{answer}</div>}
+            <small>
+              Demo assistant. Not connected to a live AI model.
+            </small>
+          </div>
+        );
+    }
+  }
+
+  return (
+    <div className="app">
+      <aside className={`sidebar ${menu ? "open" : ""}`}>
+        <div className="brand">
+          <HeartHandshake size={32} />
+          <div>
+            <h2>DriverCare <span>AI</span></h2>
+            <small>Care Beyond the Road.</small>
+          </div>
+          <button className="close-menu" onClick={() => setMenu(false)}>
+            <X />
+          </button>
+        </div>
+
+        <div className="profile">
+          <div className="profile-avatar">D</div>
+          <div>
+            <strong>Driver</strong>
+            <small>Welcome to DriverCare</small>
+          </div>
+        </div>
+
+        <p className="nav-title">MAIN MENU</p>
+
+        {navigation.map(item => {
+          const Icon = item.icon;
+          return (
+            <button
+              key={item.name}
+              className={`nav-link ${page === item.name ? "active" : ""}`}
+              onClick={() => {
+                setPage(item.name);
+                setMenu(false);
+              }}
+            >
+              <Icon size={19} />
+              {item.name}
+            </button>
+          );
+        })}
+
+        <div className="sidebar-footer">
+          <Heart size={18} />
+          Every Driver Matters.
+        </div>
+      </aside>
+
+      {menu && <div className="overlay" onClick={() => setMenu(false)} />}
+
+      <main className="main">
+        <header className="topbar">
+          <button className="menu-btn" onClick={() => setMenu(true)}>
+            <Menu />
+          </button>
+          <div className="search">
+            <Search size={17} />
+            <span>Welcome to DriverCare AI</span>
+          </div>
+          <button className="notification" aria-label="Notifications">
+            <Bell />
+          </button>
+        </header>
+
+        <div className="content">
+          <div className="page-heading">
+            <div>
+              <h1>{page}</h1>
+              <p>{descriptions[page]}</p>
+            </div>
+            <span className="location"><MapPin size={15}/> India</span>
+          </div>
+
+          {renderPage()}
+
+          <footer>
+            <strong>DriverCare AI</strong>
+            <p>Care Beyond the Road. Every Driver Matters.</p>
+          </footer>
+        </div>
+      </main>
+
+      {showForm && (
+        <div className="modal-overlay">
+          <form className="modal" onSubmit={addTransaction}>
+            <button
+              type="button"
+              className="modal-close"
+              onClick={() => setShowForm(false)}
+            >
+              <X />
+            </button>
+            <h2>Add transaction</h2>
+            <select
+              value={kind}
+              onChange={e => setKind(e.target.value as "income" | "expense")}
+            >
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+            <input
+              type="number"
+              min="1"
+              value={amount}
+              onChange={e => setAmount(e.target.value)}
+              placeholder="Amount in ₹"
+              required
+            />
+            <button className="primary-btn">Save transaction</button>
+            <small>Demo data is held in this page session only.</small>
+          </form>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Stat({
+  title,
+  value,
+  icon: Icon
+}: {
+  title: string;
+  value: number;
+  icon: typeof Wallet;
+}) {
+  return (
+    <div className="stat-card">
+      <Icon size={23} />
+      <p>{title}</p>
+      <h2>₹{value.toLocaleString("en-IN")}</h2>
+    </div>
+  );
+}
+
+function PageContent({
+  title,
+  intro,
+  items
+}: {
+  title: string;
+  intro: string;
+  items: [string, string][];
+}) {
+  return (
+    <>
+      <section className="page-intro">
+        <HeartHandshake size={36} />
+        <h2>{title}</h2>
+        <p>{intro}</p>
+      </section>
+
+      <div className="feature-grid">
+        {items.map(([heading, description]) => (
+          <div className="feature-card" key={heading}>
+            <Heart size={23} className="card-heart" />
+            <h3>{heading}</h3>
+            <p>{description}</p>
+            <span className="learn-more">Learn more →</span>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export default App;
