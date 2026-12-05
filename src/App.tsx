@@ -382,19 +382,41 @@ case "Jobs":
   );
         
 
-      case "Benefits":
-        return (
-          <PageContent
-            title="You deserve access to benefits."
-            intro="Find welfare information and official government resources."
-            items={[
-              ["Central Schemes", "Explore verified central government schemes."],
-              ["State Schemes", "Discover state-level welfare information."],
-              ["Insurance Information", "Understand available insurance options."],
-              ["Eligibility Guidance", "Understand requirements and documents."]
-            ]}
-          />
-        );
+    
+case "Benefits":
+  return (
+    <PageContent
+      title="Every driver deserves access to support."
+      intro="Discover government welfare programmes, insurance information and support resources for drivers and their families."
+      items={[
+        [
+          "Central Government Schemes",
+          "Explore central government welfare programmes relevant to eligible drivers."
+        ],
+        [
+          "Andhra Pradesh State Schemes",
+          "Discover state welfare programmes and official application information."
+        ],
+        [
+          "Health & Insurance Support",
+          "Understand available health insurance and other insurance options."
+        ],
+        [
+          "Social Security Benefits",
+          "Explore information about social security and worker welfare."
+        ],
+        [
+          "Eligibility Guidance",
+          "Understand eligibility conditions and required documents."
+        ],
+        [
+          "Application Assistance",
+          "Learn how to access official application portals and support services."
+        ]
+      ]}
+    />
+  );
+        
 
       case "Documents":
         return (
