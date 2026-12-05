@@ -299,29 +299,53 @@ function App() {
           />
         );
 
-      case "Income":
-        return (
-          <>
-            <PageContent
-              title="Your work. Your earnings."
-              intro="Understand your income and manage daily expenses."
-              items={[
-                ["Income Tracker", `Recorded income: ₹${income}`],
-                ["Expense Tracker", `Recorded expenses: ₹${expenses}`],
-                ["Savings", "Build better financial awareness."],
-                ["Financial Education", "Learn about budgeting and savings."]
-              ]}
-            />
+    
+        
+case "Income":
+  return (
+    <>
+      <PageContent
+        title="Your work. Your earnings."
+        intro="Understand your income, know your payment rights and build better financial habits."
+        items={[
+          ["Income Tracking", `Recorded income: ₹${income}`],
+          ["Expense Tracking", `Recorded expenses: ₹${expenses}`],
+          ["Financial Literacy", "Learn budgeting, savings and money management."],
+          ["Fair Payment Awareness", "Understand fair payment practices and keep clear earnings records."],
+          ["Savings & Budgeting", "Plan your monthly budget and build savings habits."],
+          ["Earnings Management", "Understand your earnings and everyday financial responsibilities."]
+        ]}
+      />
 
-            <button
-              className="primary-btn"
-              onClick={() => setShowForm(true)}
-            >
-              <Plus size={18} />
-              Add Transaction
-            </button>
-          </>
-        );
+      <div className="stats-grid">
+        <Stat
+          title="Total Income"
+          value={income}
+          icon={ArrowDownRight}
+        />
+        <Stat
+          title="Total Expenses"
+          value={expenses}
+          icon={ArrowUpRight}
+        />
+        <Stat
+          title="Remaining"
+          value={income - expenses}
+          icon={Wallet}
+        />
+      </div>
+
+      <button
+        className="primary-btn"
+        onClick={() => setShowForm(true)}
+      >
+        <Plus size={18} />
+        Add Income / Expense
+      </button>
+    </>
+  );
+        
+        
 
       case "Jobs":
         return (
