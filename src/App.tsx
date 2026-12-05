@@ -344,22 +344,43 @@ case "Income":
       </button>
     </>
   );
+      
         
         
-
-      case "Jobs":
-        return (
-          <PageContent
-            title="Better opportunities for every driver."
-            intro="Find employment opportunities from verified employers."
-            items={[
-              ["Taxi Driver Jobs", "Explore professional taxi driving opportunities."],
-              ["Truck Driver Jobs", "Explore logistics and transport careers."],
-              ["Delivery Jobs", "Explore delivery opportunities."],
-              ["Skill Development", "Improve professional driving skills."]
-            ]}
-          />
-        );
+case "Jobs":
+  return (
+    <PageContent
+      title="Build your career. Discover better opportunities."
+      intro="Supporting drivers with employment opportunities, professional development and career guidance."
+      items={[
+        [
+          "Verified Driver Job Opportunities",
+          "Explore driver vacancies with employer and listing verification."
+        ],
+        [
+          "Employer Connections",
+          "Discover transport companies and potential employer contacts."
+        ],
+        [
+          "Job Alerts",
+          "Stay informed about new driver employment opportunities."
+        ],
+        [
+          "Skills Development",
+          "Improve professional skills and workplace knowledge."
+        ],
+        [
+          "Licence & Training Guidance",
+          "Understand driving licence requirements and professional training options."
+        ],
+        [
+          "Employment Support",
+          "Explore career guidance, job application support and employment resources."
+        ]
+      ]}
+    />
+  );
+        
 
       case "Benefits":
         return (
