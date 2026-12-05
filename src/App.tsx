@@ -146,6 +146,16 @@ const [journeyHours, setJourneyHours] = useState("4");
 const [restNotes, setRestNotes] = useState("");
   // Income section navigation
 const [incomeDetail, setIncomeDetail] = useState<string | null>(null);
+  // Jobs section navigation
+const [jobDetail, setJobDetail] = useState<string | null>(null);
+
+// Jobs interactive tools
+const [jobSearch, setJobSearch] = useState("");
+const [jobLocation, setJobLocation] = useState("Andhra Pradesh");
+const [jobCategory, setJobCategory] = useState("Driver");
+const [jobAlertEnabled, setJobAlertEnabled] = useState(false);
+const [jobAlertEmail, setJobAlertEmail] = useState("");
+const [jobChecklist, setJobChecklist] = useState<string[]>([]);
 // Family emergency contacts
 const [familyContacts, setFamilyContacts] = useState<
   { name: string; phone: string; relation: string }[]
@@ -2022,43 +2032,475 @@ case "Rest & Sleep": {
   );
               }       
         
+case "Jobs": {
+  const jobServices = [
+    {
+      title: "Verified Driver Job Opportunities",
+      description: "Explore driver vacancies and employment resources.",
+      details: [
+        "Search for driver vacancies using trusted employment platforms.",
+        "Check employer identity before applying.",
+        "Read job descriptions and eligibility requirements.",
+        "Never pay money to an unknown person for a job offer."
+      ]
+    },
+    {
+      title: "Employer Connections",
+      description: "Discover transport companies and potential employers.",
+      details: [
+        "Research transport and logistics companies.",
+        "Check official company websites.",
+        "Understand employment terms before accepting an offer.",
+        "Keep written records of communication."
+      ]
+    },
+    {
+      title: "Job Alerts",
+      description: "Manage your job search preferences.",
+      details: [
+        "Choose the type of driving work you want.",
+        "Select your preferred location.",
+        "Check employment websites regularly.",
+        "Verify vacancies before applying."
+      ]
+    },
+    {
+      title: "Skills Development",
+      description: "Improve professional skills and workplace knowledge.",
+      details: [
+        "Improve communication skills.",
+        "Learn road safety practices.",
+        "Develop navigation and route-planning knowledge.",
+        "Understand basic vehicle maintenance."
+      ]
+    },
+    {
+      title: "Licence & Training Guidance",
+      description: "Understand driving licence requirements and training options.",
+      details: [
+        "Check the appropriate licence category for your vehicle.",
+        "Understand applicable eligibility requirements.",
+        "Explore authorised driving training facilities.",
+        "Check official transport department guidance."
+      ]
+    },
+    {
+      title: "Employment Support",
+      description: "Explore career guidance and job application support.",
+      details: [
+        "Prepare a clear resume.",
+        "Keep relevant licence and experience documents ready.",
+        "Practise professional communication.",
+        "Understand employment conditions before accepting an offer."
+      ]
+    }
+  ];
 
+  const selectedJob = jobServices.find(
+    item => item.title === jobDetail
+  );
+
+  const jobLinks = [
+    {
+      name: "National Career Service",
+      description: "Government employment and career services.",
+      url: "https://www.ncs.gov.in/"
+    },
+    {
+      name: "AP State Skill Development Corporation",
+      description: "Skill development and training information.",
+      url: "https://www.apssdc.in/"
+    },
+    {
+      name: "Skill India Digital",
+      description: "Explore skills and training opportunities.",
+      url: "https://www.skillindiadigital.gov.in/"
+    },
+    {
+      name: "Indeed India",
+      description: "Search employment listings.",
+      url: "https://in.indeed.com/"
+    },
+    {
+      name: "Naukri",
+      description: "Explore job listings and career opportunities.",
+      url: "https://www.naukri.com/"
+    }
+  ];
+
+  const filteredJobs = jobLinks.filter(item =>
+    item.name.toLowerCase().includes(jobSearch.toLowerCase()) ||
+    item.description.toLowerCase().includes(jobSearch.toLowerCase())
+  );
+
+  const applicationChecklist = [
+    "Prepare an updated resume",
+    "Check driving licence validity",
+    "Keep experience details ready",
+    "Verify employer details",
+    "Read job terms and salary information",
+    "Check the application requirements"
+  ];
+
+  return (
+    <>
+      <section className="page-intro">
+        <BriefcaseBusiness size={36} />
+        <h2>Build your career. Discover better opportunities.</h2>
+        <p>
+          Supporting drivers with employment opportunities,
+          professional development and career guidance.
+        </p>
+      </section>
+
+      {!selectedJob ? (
+        <>
+          <div className="section-heading">
+            <h2>Explore Employment Services</h2>
+            <p>Select a service to explore its features.</p>
+          </div>
+
+          <div className="feature-grid">
+            {jobServices.map(item => (
+              <button
+                className="feature-card"
+                key={item.title}
+                onClick={() => setJobDetail(item.title)}
+              >
+                <div className="feature-icon blue">
+                  <BriefcaseBusiness size={24} />
+                </div>
+
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+
+                <span className="learn-more">
+                  Learn more →
+                </span>
+              </button>
+            ))}
+          </div>
+        </>
+      ) : (
+        <>
+          <button
+            className="primary-btn"
+            onClick={() => setJobDetail(null)}
+          >
+            ← Back to Jobs
+          </button>
+
+          <section className="page-intro">
+            <BriefcaseBusiness size={32} />
+            <h2>{selectedJob.title}</h2>
+            <p>{selectedJob.description}</p>
+          </section>
+
+          <section className="feature-card">
+            <h3>Useful Information & Guidance</h3>
+
+            <ul>
+              {selectedJob.details.map((detail, index) => (
+                <li key={index}>{detail}</li>
+              ))}
+            </ul>
+          </section>
+
+          {jobDetail === "Verified Driver Job Opportunities" && (
+            <section className="feature-card">
+              <h3>Find Employment Opportunities</h3>
+
+              <p>
+                Search employment platforms for driver vacancies.
+                Listings are external and are not verified by DriverCare AI.
+              </p>
+
+              <label>Job category</label>
+
+              <select
+                className="form-input"
+                value={jobCategory}
+                onChange={e => setJobCategory(e.target.value)}
+              >
+                <option value="Driver">Driver</option>
+                <option value="Truck Driver">Truck Driver</option>
+                <option value="Bus Driver">Bus Driver</option>
+                <option value="Delivery Driver">Delivery Driver</option>
+                <option value="Transport Supervisor">Transport Supervisor</option>
+              </select>
+
+              <label>Preferred location</label>
+
+              <input
+                className="form-input"
+                value={jobLocation}
+                onChange={e => setJobLocation(e.target.value)}
+                placeholder="Enter city or state"
+              />
+
+              <a
+                className="primary-btn"
+                href={`https://www.google.com/search?q=${encodeURIComponent(
+                  jobCategory + " jobs in " + jobLocation
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Search Driver Jobs
+              </a>
+
+              <p>
+                Verify the employer, vacancy and employment conditions
+                independently before sharing documents or applying.
+              </p>
+            </section>
+          )}
+
+          {jobDetail === "Employer Connections" && (
+            <section className="feature-card">
+              <h3>Explore Employer Resources</h3>
+
+              {[
+                {
+                  name: "National Career Service",
+                  url: "https://www.ncs.gov.in/"
+                },
+                {
+                  name: "Indeed India",
+                  url: "https://in.indeed.com/"
+                },
+                {
+                  name: "Naukri",
+                  url: "https://www.naukri.com/"
+                }
+              ].map(item => (
+                <p key={item.name}>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {item.name} ↗
+                  </a>
+                </p>
+              ))}
+            </section>
+          )}
+
+          {jobDetail === "Job Alerts" && (
+            <section className="feature-card">
+              <h3>Job Alert Preferences</h3>
+
+              <label>Preferred job category</label>
+
+              <select
+                className="form-input"
+                value={jobCategory}
+                onChange={e => setJobCategory(e.target.value)}
+              >
+                <option>Driver</option>
+                <option>Truck Driver</option>
+                <option>Bus Driver</option>
+                <option>Delivery Driver</option>
+              </select>
+
+              <label>Preferred location</label>
+
+              <input
+                className="form-input"
+                value={jobLocation}
+                onChange={e => setJobLocation(e.target.value)}
+                placeholder="Enter preferred location"
+              />
+
+              <label>Email address (optional)</label>
+
+              <input
+                className="form-input"
+                type="email"
+                value={jobAlertEmail}
+                onChange={e => setJobAlertEmail(e.target.value)}
+                placeholder="Enter your email"
+              />
+
+              <label style={{ display: "block", margin: "15px 0" }}>
+                <input
+                  type="checkbox"
+                  checked={jobAlertEnabled}
+                  onChange={e => setJobAlertEnabled(e.target.checked)}
+                />
+                {" "}Enable my job search preferences
+              </label>
+
+              {jobAlertEnabled && (
+                <p>
+                  Preferences enabled for {jobCategory} jobs in {jobLocation}.
+                  This is a local preference only; automatic job alerts
+                  and emails are not connected yet.
+                </p>
+              )}
+            </section>
+          )}
+
+          {jobDetail === "Skills Development" && (
+            <section className="feature-card">
+              <h3>Professional Skills Checklist</h3>
+
+              {[
+                "Road safety awareness",
+                "Communication skills",
+                "Navigation and route planning",
+                "Basic vehicle maintenance",
+                "Customer service",
+                "Digital payment awareness"
+              ].map(item => (
+                <label
+                  key={item}
+                  style={{ display: "block", margin: "12px 0" }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={jobChecklist.includes(item)}
+                    onChange={e =>
+                      setJobChecklist(prev =>
+                        e.target.checked
+                          ? [...prev, item]
+                          : prev.filter(value => value !== item)
+                      )
+                    }
+                  />
+                  {" "}{item}
+                </label>
+              ))}
+
+              <p>
+                Skills explored: {jobChecklist.length}/6
+              </p>
+
+              <a
+                href="https://www.skillindiadigital.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-btn"
+              >
+                Explore Skill India
+              </a>
+            </section>
+          )}
+
+          {jobDetail === "Licence & Training Guidance" && (
+            <section className="feature-card">
+              <h3>Driving Licence & Training Resources</h3>
+
+              <p>
+                Check official licence information, application
+                requirements and transport services.
+              </p>
+
+              <a
+                href="https://parivahan.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-btn"
+              >
+                Visit Parivahan
+              </a>
+
+              <p>
+                Check authorised training and skill development
+                opportunities through official providers.
+              </p>
+
+              <a
+                href="https://www.apssdc.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-btn"
+              >
+                AP Skill Development
+              </a>
+            </section>
+          )}
+
+          {jobDetail === "Employment Support" && (
+            <section className="feature-card">
+              <h3>Job Application Checklist</h3>
+
+              {applicationChecklist.map(item => (
+                <label
+                  key={item}
+                  style={{ display: "block", margin: "12px 0" }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={jobChecklist.includes(item)}
+                    onChange={e =>
+                      setJobChecklist(prev =>
+                        e.target.checked
+                          ? [...prev, item]
+                          : prev.filter(value => value !== item)
+                      )
+                    }
+                  />
+                  {" "}{item}
+                </label>
+              ))}
+
+              <p>
+                Completed: {applicationChecklist.filter(
+                  item => jobChecklist.includes(item)
+                ).length}/{applicationChecklist.length}
+              </p>
+
+              <a
+                href="https://www.ncs.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-btn"
+              >
+                Visit National Career Service
+              </a>
+            </section>
+          )}
+        </>
+      )}
+
+      <section className="feature-card">
+        <h3>Employment Resource Directory</h3>
+        <p>
+          Explore external employment and training platforms.
+          These are independent services, not verified vacancies.
+        </p>
+
+        <input
+          className="form-input"
+          placeholder="Search employment resources..."
+          value={jobSearch}
+          onChange={e => setJobSearch(e.target.value)}
+        />
+
+        {filteredJobs.map(item => (
+          <div key={item.name} style={{ margin: "16px 0" }}>
+            <h4>{item.name}</h4>
+            <p>{item.description}</p>
+
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit website ↗
+            </a>
+          </div>
+        ))}
+      </section>
+    </>
+  );          
+}
       
         
         
-case "Jobs":
-  return (
-    <PageContent
-      title="Build your career. Discover better opportunities."
-      intro="Supporting drivers with employment opportunities, professional development and career guidance."
-      items={[
-        [
-          "Verified Driver Job Opportunities",
-          "Explore driver vacancies with employer and listing verification."
-        ],
-        [
-          "Employer Connections",
-          "Discover transport companies and potential employer contacts."
-        ],
-        [
-          "Job Alerts",
-          "Stay informed about new driver employment opportunities."
-        ],
-        [
-          "Skills Development",
-          "Improve professional skills and workplace knowledge."
-        ],
-        [
-          "Licence & Training Guidance",
-          "Understand driving licence requirements and professional training options."
-        ],
-        [
-          "Employment Support",
-          "Explore career guidance, job application support and employment resources."
-        ]
-      ]}
-    />
-  );
+
         
 
     
