@@ -347,18 +347,7 @@ case "Family Care": {
       ],
       links: [
   {
-    label: "AP Health and Family Welfare",
-    url: "https://hmfw.ap.gov.in/index.aspx"
-  },
-  {
-    label: "AP Health Programmes",
-    url: "https://hmfw.ap.gov.in/programs.aspx"
-  },
-  {
-    label: "AP Health Citizen Services",
-    url: "https://hmfw.ap.gov.in/ecitizen/ecitizen.aspx"
-  },
-  {
+    
     label: "Government Healthcare Schemes",
     url: "https://www.myscheme.gov.in/"
   }
@@ -425,16 +414,8 @@ case "Family Care": {
     url: "https://visakhapatnam.ap.gov.in/women-child-welfare/"
   },
   {
-    label: "AP Child Health and Immunisation",
-    url: "https://hmfw.ap.gov.in/ecitizen/ecitizen.aspx"
-  },
-  {
-    label: "AP Health Programmes",
-    url: "https://hmfw.ap.gov.in/programs.aspx"
-  },
-  {
-    label: "Government Child Welfare Schemes",
-    url: "https://www.myscheme.gov.in/"
+    label: "India Government Schemes",
+    url: "https://www.india.gov.in/my-government/schemes"
   }
 ]
     },
