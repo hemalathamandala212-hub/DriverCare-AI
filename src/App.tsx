@@ -257,21 +257,50 @@ function App() {
           </>
         );
 
-      case "Family Care":
-        return (
-          <PageContent
-            title="Your family matters."
-            intro="Behind every driver is a family with hopes, responsibilities and dreams."
-            items={[
-              ["Education Support", "Explore scholarships and education assistance."],
-              ["Family Welfare", "Discover verified family welfare resources."],
-              ["Emergency Contacts", "Prepare trusted family emergency contacts."],
-              ["Financial Planning", "Find basic household budgeting resources."]
-            ]}
-          />
-        );
 
       
+case "Family Care":
+  return (
+    <PageContent
+      title="Behind every driver is a family. Every family matters."
+      intro="Supporting drivers' families through education, welfare resources, financial awareness and family wellbeing."
+      items={[
+        [
+          "Children's Education Support",
+          "Explore scholarships, educational assistance and learning opportunities."
+        ],
+        [
+          "Family Welfare Schemes",
+          "Discover government welfare programmes and family support resources."
+        ],
+        [
+          "Healthcare for Families",
+          "Explore healthcare awareness, medical facilities and insurance information."
+        ],
+        [
+          "Emergency Family Contacts",
+          "Keep important family and emergency contact information organised."
+        ],
+        [
+          "Family Financial Planning",
+          "Learn about household budgeting, savings and financial planning."
+        ],
+        [
+          "Women & Family Empowerment",
+          "Discover education, skill development and empowerment resources."
+        ],
+        [
+          "Child Welfare & Development",
+          "Explore child development, education and wellbeing resources."
+        ],
+        [
+          "Family Support Information",
+          "Find information about available community and social support services."
+        ]
+      ]}
+    />
+  );
+        
 
 case "Health Care":
   return (
