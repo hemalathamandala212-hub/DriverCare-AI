@@ -126,6 +126,15 @@ function App() {
 const [familyDetail, setFamilyDetail] = useState<string | null>(null);
 
   const [healthDetail, setHealthDetail] = useState<string | null>(null);
+  // Health Care interactive tools
+const [healthSearch, setHealthSearch] = useState("");
+const [healthNotes, setHealthNotes] = useState("");
+const [healthReminders, setHealthReminders] = useState<string[]>([]);
+const [newHealthReminder, setNewHealthReminder] = useState("");
+const [healthChecklist, setHealthChecklist] = useState<string[]>([]);
+const [insuranceType, setInsuranceType] = useState("Family Health Insurance");
+const [healthQuestion, setHealthQuestion] = useState("");
+const [healthAnswer, setHealthAnswer] = useState("");
 // Family emergency contacts
 const [familyContacts, setFamilyContacts] = useState<
   { name: string; phone: string; relation: string }[]
@@ -176,7 +185,52 @@ const [monthlyExpenses, setMonthlyExpenses] = useState("");
   setContactPhone("");
   setContactRelation("Family member");
   }
+function addHealthReminder(e: FormEvent<HTMLFormElement>) {
+  e.preventDefault();
 
+  if (!newHealthReminder.trim()) return;
+
+  setHealthReminders(prev => [...prev, newHealthReminder.trim()]);
+  setNewHealthReminder("");
+}
+
+function removeHealthReminder(index: number) {
+  setHealthReminders(prev => prev.filter((_, i) => i !== index));
+}
+
+function askHealthQuestion(e: FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+
+  const question = healthQuestion.toLowerCase();
+
+  if (!question.trim()) return;
+
+  if (question.includes("emergency")) {
+    setHealthAnswer(
+      "For emergency assistance in India, call 112. Share your location clearly and follow the instructions of emergency responders."
+    );
+  } else if (question.includes("insurance")) {
+    setHealthAnswer(
+      "Compare policy coverage, exclusions, waiting periods, claim procedures and hospital networks. Read the policy document before choosing a plan."
+    );
+  } else if (question.includes("eye")) {
+    setHealthAnswer(
+      "Regular eye examinations are important. If you experience sudden vision changes, consult an eye-care professional promptly."
+    );
+  } else if (question.includes("food") || question.includes("nutrition")) {
+    setHealthAnswer(
+      "A balanced diet includes a variety of vegetables, fruits, whole grains and protein sources. Ask a qualified professional about your individual dietary needs."
+    );
+  } else if (question.includes("sleep") || question.includes("tired")) {
+    setHealthAnswer(
+      "Adequate rest is important for health and road safety. Avoid driving when excessively tired and take appropriate rest breaks."
+    );
+  } else {
+    setHealthAnswer(
+      "DriverCare AI provides general health awareness information. For personal symptoms, diagnosis or treatment, please consult a qualified healthcare professional."
+    );
+  }
+}
   function askAssistant(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
@@ -695,56 +749,58 @@ case "Family Care": {
   );
 }     
    
+
+        
 case "Health Care": {
   const healthServices = [
     {
       title: "Medical Facilities",
-      description: "Find information about hospitals, clinics and healthcare centres.",
+      description: "Find hospitals, clinics and healthcare centres.",
       details: [
-        "Identify nearby government hospitals and primary health centres.",
-        "Keep important hospital and doctor contact information accessible.",
+        "Find nearby government hospitals and Primary Health Centres.",
+        "Keep hospital contact details available.",
         "Check hospital services and timings before visiting.",
-        "For urgent medical needs, contact local emergency services."
+        "Carry relevant medical records when seeking care."
       ]
     },
     {
       title: "Preventive Health Checkups",
-      description: "Understand routine health checkups and early health awareness.",
+      description: "Maintain awareness of routine health examinations.",
       details: [
-        "Schedule regular health checkups with a qualified healthcare professional.",
-        "Discuss blood pressure, blood sugar and other relevant health checks.",
-        "Share your medical history and concerns with your doctor.",
-        "Follow professional advice about follow-up appointments."
+        "Schedule regular health checkups.",
+        "Discuss blood pressure and blood sugar checks with a professional.",
+        "Maintain a record of appointments.",
+        "Follow your healthcare professional's advice."
       ]
     },
     {
       title: "Mental Wellbeing",
-      description: "Explore stress management, emotional wellbeing and support resources.",
+      description: "Explore stress management and emotional wellbeing.",
       details: [
-        "Make time for rest and activities that help you relax.",
+        "Make time for adequate rest.",
         "Stay connected with family and trusted people.",
-        "Talk to a qualified professional if stress becomes difficult to manage.",
-        "Maintain a healthy balance between work and personal life."
+        "Maintain a healthy work and personal-life balance.",
+        "Seek professional support when needed."
       ]
     },
     {
       title: "Nutrition & Healthy Living",
-      description: "Learn about balanced nutrition, hydration and healthy daily habits.",
+      description: "Learn about balanced food, hydration and healthy habits.",
       details: [
-        "Choose balanced meals with a variety of food groups.",
+        "Choose a variety of nutritious foods.",
         "Drink safe water regularly.",
-        "Try to maintain regular meal timings.",
-        "Discuss individual dietary needs with a qualified professional."
+        "Maintain regular meal timings when possible.",
+        "Discuss individual dietary needs with a professional."
       ]
     },
     {
       title: "Eye & Vision Care",
-      description: "Understand the importance of regular vision checkups.",
+      description: "Understand the importance of eye examinations.",
       details: [
         "Arrange regular eye examinations.",
-        "Use prescribed glasses or lenses as advised.",
-        "Avoid driving when your vision is unclear.",
-        "Seek professional attention for sudden changes in vision."
+        "Use prescribed glasses as advised.",
+        "Avoid driving if your vision is unclear.",
+        "Seek professional attention for sudden vision changes."
       ]
     },
     {
@@ -752,28 +808,28 @@ case "Health Care": {
       description: "Learn about health concerns associated with long working hours.",
       details: [
         "Take appropriate breaks during long working periods.",
-        "Use safe lifting and posture practices.",
-        "Avoid continuing work when unwell or excessively fatigued.",
-        "Seek medical advice about recurring work-related discomfort."
+        "Maintain safe posture.",
+        "Avoid driving when excessively fatigued.",
+        "Seek advice about recurring work-related discomfort."
       ]
     },
     {
       title: "Health Insurance Awareness",
-      description: "Understand health insurance options and healthcare coverage.",
+      description: "Understand insurance coverage and healthcare protection.",
       details: [
-        "Understand what a health insurance policy covers.",
-        "Check waiting periods, exclusions and policy limits.",
-        "Understand the cashless hospital network, if available.",
+        "Understand what your policy covers.",
+        "Check waiting periods and exclusions.",
+        "Check the hospital network.",
         "Keep policy documents and insurer contact details accessible."
       ]
     },
     {
       title: "Medical Emergency Guidance",
-      description: "Learn how to identify emergencies and contact appropriate medical services.",
+      description: "Learn how to respond when urgent medical assistance is needed.",
       details: [
-        "Contact emergency services when immediate medical help is needed.",
-        "In India, call 112 for emergency assistance.",
-        "Share the person's location and essential information with responders.",
+        "Call 112 in India for emergency assistance.",
+        "Share the exact location with responders.",
+        "Provide essential information about the emergency.",
         "Follow instructions from trained emergency personnel."
       ]
     }
@@ -781,6 +837,20 @@ case "Health Care": {
 
   const selectedHealth = healthServices.find(
     item => item.title === healthDetail
+  );
+
+  const checklistItems = [
+    "Schedule a routine health checkup",
+    "Check eye examination status",
+    "Keep important medical documents accessible",
+    "Review health insurance documents",
+    "Save emergency contact information",
+    "Plan adequate rest breaks"
+  ];
+
+  const filteredHealth = healthServices.filter(item =>
+    item.title.toLowerCase().includes(healthSearch.toLowerCase()) ||
+    item.description.toLowerCase().includes(healthSearch.toLowerCase())
   );
 
   return (
@@ -794,7 +864,81 @@ case "Health Care": {
         </p>
       </section>
 
-      {selectedHealth ? (
+      {!selectedHealth ? (
+        <>
+          <div className="section-heading">
+            <h2>Explore Health Care Services</h2>
+            <p>Select a service to explore its features.</p>
+          </div>
+
+          <input
+            type="text"
+            placeholder="Search health services..."
+            value={healthSearch}
+            onChange={e => setHealthSearch(e.target.value)}
+            className="form-input"
+          />
+
+          <div className="feature-grid">
+            {filteredHealth.map(item => (
+              <button
+                className="feature-card"
+                key={item.title}
+                onClick={() => setHealthDetail(item.title)}
+              >
+                <div className="feature-icon blue">
+                  <HeartPulse size={24} />
+                </div>
+
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+
+                <span className="learn-more">
+                  Explore service →
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {filteredHealth.length === 0 && (
+            <p>No matching health services found.</p>
+          )}
+
+          <section className="feature-card">
+            <h3>My Health Checklist</h3>
+            <p>Track useful health-related tasks.</p>
+
+            {checklistItems.map(item => (
+              <label
+                key={item}
+                style={{
+                  display: "flex",
+                  gap: "10px",
+                  margin: "12px 0",
+                  alignItems: "center"
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={healthChecklist.includes(item)}
+                  onChange={e => {
+                    setHealthChecklist(prev =>
+                      e.target.checked
+                        ? [...prev, item]
+                        : prev.filter(value => value !== item)
+                    );
+                  }}
+                />
+                {item}
+              </label>
+            ))}
+
+            <p>
+              Completed: {healthChecklist.length}/{checklistItems.length}
+            </p>
+          </section>
+        </>
+      ) : (
         <>
           <button
             className="primary-btn"
@@ -819,59 +963,291 @@ case "Health Care": {
             </ul>
           </section>
 
+          {healthDetail === "Medical Facilities" && (
+            <section className="feature-card">
+              <h3>Find Medical Facilities</h3>
+              <p>
+                Search for nearby hospitals and healthcare centres.
+              </p>
+
+              <a
+                href="https://www.google.com/maps/search/government+hospitals+near+me/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-btn"
+              >
+                Find Nearby Hospitals
+              </a>
+
+              <p>
+                Check the facility's official contact details and
+                availability before visiting.
+              </p>
+            </section>
+          )}
+
+          {healthDetail === "Preventive Health Checkups" && (
+            <section className="feature-card">
+              <h3>Health Checkup Planner</h3>
+              <p>Use this checklist to organise routine appointments.</p>
+
+              {[
+                "General health consultation",
+                "Blood pressure discussion",
+                "Blood sugar screening discussion",
+                "Eye examination",
+                "Follow-up appointment"
+              ].map(item => (
+                <label
+                  key={item}
+                  style={{ display: "block", margin: "12px 0" }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={healthChecklist.includes(item)}
+                    onChange={e =>
+                      setHealthChecklist(prev =>
+                        e.target.checked
+                          ? [...prev, item]
+                          : prev.filter(value => value !== item)
+                      )
+                    }
+                  />
+                  {" "}{item}
+                </label>
+              ))}
+            </section>
+          )}
+
+          {healthDetail === "Mental Wellbeing" && (
+            <section className="feature-card">
+              <h3>Personal Wellbeing Notes</h3>
+              <p>
+                Write down activities or routines that help you
+                maintain your wellbeing.
+              </p>
+
+              <textarea
+                value={healthNotes}
+                onChange={e => setHealthNotes(e.target.value)}
+                placeholder="Write your personal wellbeing notes..."
+                rows={5}
+                className="form-input"
+              />
+
+              <p>
+                Your notes remain in this page's current session.
+                Avoid entering sensitive personal information.
+              </p>
+            </section>
+          )}
+
+          {healthDetail === "Nutrition & Healthy Living" && (
+            <section className="feature-card">
+              <h3>Healthy Daily Habits</h3>
+
+              {[
+                "Have balanced meals",
+                "Drink safe water",
+                "Include fruits and vegetables",
+                "Maintain regular meal timings",
+                "Discuss dietary concerns with a professional"
+              ].map(item => (
+                <label
+                  key={item}
+                  style={{ display: "block", margin: "12px 0" }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={healthChecklist.includes(item)}
+                    onChange={e =>
+                      setHealthChecklist(prev =>
+                        e.target.checked
+                          ? [...prev, item]
+                          : prev.filter(value => value !== item)
+                      )
+                    }
+                  />
+                  {" "}{item}
+                </label>
+              ))}
+            </section>
+          )}
+
+          {healthDetail === "Eye & Vision Care" && (
+            <section className="feature-card">
+              <h3>Eye Care Checklist</h3>
+
+              {[
+                "Plan a routine eye examination",
+                "Keep prescribed glasses accessible",
+                "Review any vision concerns with an eye specialist",
+                "Avoid driving when vision is unclear"
+              ].map(item => (
+                <label
+                  key={item}
+                  style={{ display: "block", margin: "12px 0" }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={healthChecklist.includes(item)}
+                    onChange={e =>
+                      setHealthChecklist(prev =>
+                        e.target.checked
+                          ? [...prev, item]
+                          : prev.filter(value => value !== item)
+                      )
+                    }
+                  />
+                  {" "}{item}
+                </label>
+              ))}
+            </section>
+          )}
+
+          {healthDetail === "Occupational Health Awareness" && (
+            <section className="feature-card">
+              <h3>Work Health Reminders</h3>
+
+              <form onSubmit={addHealthReminder}>
+                <input
+                  type="text"
+                  value={newHealthReminder}
+                  onChange={e => setNewHealthReminder(e.target.value)}
+                  placeholder="Example: Take a rest break"
+                  className="form-input"
+                />
+
+                <button type="submit" className="primary-btn">
+                  <Plus size={16} /> Add Reminder
+                </button>
+              </form>
+
+              {healthReminders.map((item, index) => (
+                <div
+                  key={`${item}-${index}`}
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    marginTop: "12px"
+                  }}
+                >
+                  <span>{item}</span>
+
+                  <button
+                    className="primary-btn"
+                    onClick={() => removeHealthReminder(index)}
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))}
+            </section>
+          )}
+
+          {healthDetail === "Health Insurance Awareness" && (
+            <section className="feature-card">
+              <h3>Health Insurance Information</h3>
+              <p>Select a topic to explore.</p>
+
+              <select
+                value={insuranceType}
+                onChange={e => setInsuranceType(e.target.value)}
+                className="form-input"
+              >
+                <option>Family Health Insurance</option>
+                <option>Individual Health Insurance</option>
+                <option>Government Health Schemes</option>
+                <option>Health Insurance Claims</option>
+              </select>
+
+              <h4>{insuranceType}</h4>
+
+              <p>
+                {insuranceType === "Family Health Insurance"
+                  ? "Understand family coverage, covered members, policy limits and exclusions."
+                  : insuranceType === "Individual Health Insurance"
+                  ? "Review individual coverage, premiums, waiting periods and policy exclusions."
+                  : insuranceType === "Government Health Schemes"
+                  ? "Explore government healthcare programmes and check eligibility through official sources."
+                  : "Understand claim documents, hospital network requirements and your insurer's claim process."}
+              </p>
+
+              <a
+                href="https://www.myscheme.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-btn"
+              >
+                Explore Government Schemes
+              </a>
+            </section>
+          )}
+
+          {healthDetail === "Medical Emergency Guidance" && (
+            <section className="feature-card">
+              <h3>Emergency Assistance</h3>
+
+              <h2>112 – India Emergency Number</h2>
+
+              <p>
+                Call 112 when emergency assistance is needed.
+                Share your location and follow the instructions
+                of emergency responders.
+              </p>
+
+              <a href="tel:112" className="primary-btn">
+                Call Emergency Services
+              </a>
+
+              <p>
+                This is an emergency contact shortcut, not a
+                replacement for professional emergency care.
+              </p>
+            </section>
+          )}
+
           <section className="feature-card">
-            <h3>Important Health Reminder</h3>
+            <h3>DriverCare Health Assistant</h3>
             <p>
-              DriverCare AI provides general health awareness
-              information. It does not diagnose conditions or
-              replace advice from qualified healthcare professionals.
+              Ask a general health-awareness question.
             </p>
+
+            <form onSubmit={askHealthQuestion}>
+              <input
+                type="text"
+                value={healthQuestion}
+                onChange={e => setHealthQuestion(e.target.value)}
+                placeholder="Example: How can I understand health insurance?"
+                className="form-input"
+              />
+
+              <button type="submit" className="primary-btn">
+                Ask Question
+              </button>
+            </form>
+
+            {healthAnswer && (
+              <p style={{ marginTop: "15px" }}>
+                {healthAnswer}
+              </p>
+            )}
           </section>
 
-          <button
-            className="primary-btn"
-            onClick={() => setHealthDetail(null)}
-          >
-            ← Return to Health Care
-          </button>
-        </>
-      ) : (
-        <>
-          <div className="section-heading">
-            <h2>Explore Health Care Services</h2>
+          <section className="feature-card">
+            <h3>Important Health Disclaimer</h3>
             <p>
-              Select a service to explore useful health information
-              and guidance.
+              DriverCare AI provides general health awareness and
+              educational information. It does not diagnose
+              conditions, prescribe treatment or replace advice
+              from qualified healthcare professionals.
             </p>
-          </div>
-
-          <div className="feature-grid">
-            {healthServices.map(item => (
-              <button
-                className="feature-card"
-                key={item.title}
-                onClick={() => setHealthDetail(item.title)}
-              >
-                <div className="feature-icon blue">
-                  <HeartPulse size={24} />
-                </div>
-
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-
-                <span className="learn-more">
-                  Explore service →
-                </span>
-              </button>
-            ))}
-          </div>
+          </section>
         </>
       )}
     </>
   );
 }
-        
-
         
 case "Rest & Sleep":
   return (
