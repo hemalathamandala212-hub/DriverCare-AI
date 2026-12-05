@@ -346,19 +346,23 @@ case "Family Care": {
         "Contact qualified medical professionals for health concerns."
       ],
       links: [
-        {
-          label: "AP Health and Family Welfare",
-          url: "https://hmfw.ap.gov.in/"
-        },
-        {
-          label: "AP Health Programmes",
-          url: "https://hmfw.ap.gov.in/programs.aspx"
-        },
-        {
-          label: "myScheme – Healthcare Schemes",
-          url: "https://www.myscheme.gov.in/"
-        }
-      ]
+  {
+    label: "AP Health and Family Welfare",
+    url: "https://hmfw.ap.gov.in/index.aspx"
+  },
+  {
+    label: "AP Health Programmes",
+    url: "https://hmfw.ap.gov.in/programs.aspx"
+  },
+  {
+    label: "AP Health Citizen Services",
+    url: "https://hmfw.ap.gov.in/ecitizen/ecitizen.aspx"
+  },
+  {
+    label: "Government Healthcare Schemes",
+    url: "https://www.myscheme.gov.in/"
+  }
+]
     },
     {
       title: "Emergency Family Contacts",
@@ -416,19 +420,23 @@ case "Family Care": {
         "Find official child welfare information."
       ],
       links: [
-        {
-          label: "AP Women & Child Welfare",
-          url: "https://visakhapatnam.ap.gov.in/women-child-welfare/"
-        },
-        {
-          label: "AP Health and Child Programmes",
-          url: "https://hmfw.ap.gov.in/programs.aspx"
-        },
-        {
-          label: "India Government Schemes",
-          url: "https://www.india.gov.in/my-government/schemes"
-        }
-      ]
+  {
+    label: "AP Women & Child Welfare",
+    url: "https://visakhapatnam.ap.gov.in/women-child-welfare/"
+  },
+  {
+    label: "AP Child Health and Immunisation",
+    url: "https://hmfw.ap.gov.in/ecitizen/ecitizen.aspx"
+  },
+  {
+    label: "AP Health Programmes",
+    url: "https://hmfw.ap.gov.in/programs.aspx"
+  },
+  {
+    label: "Government Child Welfare Schemes",
+    url: "https://www.myscheme.gov.in/"
+  }
+]
     },
     {
       title: "Family Support Information",
