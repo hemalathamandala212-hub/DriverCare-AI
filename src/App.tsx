@@ -292,6 +292,7 @@ function removeRestReminder(index: number) {
       case "Dashboard":
         return (
           <>
+            <DashboardTools onNavigate={setPage} />
             <section className="hero">
               <div>
                 <span className="tagline">
@@ -3304,6 +3305,187 @@ case "AI Assistant":
   );
 }
 
+
+
+function DashboardTools({
+  onNavigate
+}: {
+  onNavigate: (page: Page) => void;
+}) {
+  const [search, setSearch] = useState("");
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [readNotifications, setReadNotifications] = useState<number[]>([]);
+
+  const notifications = [
+    {
+      title: "Health reminder",
+      message: "Make time for regular health checkups.",
+      category: "Health"
+    },
+    {
+      title: "Drive safely",
+      message: "Take appropriate rest breaks during journeys.",
+      category: "Safety"
+    },
+    {
+      title: "Government benefits",
+      message: "Check official portals for available welfare schemes.",
+      category: "Benefits"
+    },
+    {
+      title: "Document reminder",
+      message: "Check that your driving licence and vehicle documents are up to date.",
+      category: "Documents"
+    },
+    {
+      title: "Family matters",
+      message: "Stay connected with your family during your journeys.",
+      category: "Family"
+    }
+  ];
+
+  const results = navigation.filter(item =>
+    item.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const quotes = [
+    "Every safe journey begins with a responsible driver.",
+    "Your family waits for you. Drive safely and return safely.",
+    "A driver's hard work keeps countless lives moving.",
+    "Your health matters as much as your journey.",
+    "Drive with care. Your life is precious.",
+    "Behind every journey is a family waiting with love.",
+    "Rest when needed. Safety comes first.",
+    "A responsible driver makes every road safer."
+  ];
+
+  const today = new Date();
+  const dayNumber = Math.floor(
+    new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime() /
+      86400000
+  );
+  const dailyQuote = quotes[dayNumber % quotes.length];
+
+  const unreadCount = notifications.filter(
+    (_, index) => !readNotifications.includes(index)
+  ).length;
+
+  function markAsRead(index: number) {
+    setReadNotifications(previous =>
+      previous.includes(index) ? previous : [...previous, index]
+    );
+  }
+
+  return (
+    <div style={{ marginBottom: "24px" }}>
+      <section className="feature-card">
+        <h3>
+          <Search size={19} /> Search DriverCare AI
+        </h3>
+
+        <input
+          type="search"
+          placeholder="Search health, jobs, benefits, safety..."
+          value={search}
+          onChange={event => setSearch(event.target.value)}
+          style={{ width: "100%", marginTop: "12px" }}
+        />
+
+        {search.trim() && (
+          <div style={{ marginTop: "12px" }}>
+            {results.length > 0 ? (
+              results.map(item => (
+                <button
+                  key={item.name}
+                  className="primary-btn"
+                  style={{ margin: "4px" }}
+                  onClick={() => {
+                    onNavigate(item.name);
+                    setSearch("");
+                  }}
+                >
+                  {item.name}
+                  <ArrowUpRight size={16} />
+                </button>
+              ))
+            ) : (
+              <p>No matching sections found. Try another search.</p>
+            )}
+          </div>
+        )}
+      </section>
+
+      <section className="feature-card" style={{ marginTop: "16px" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "12px"
+          }}
+        >
+          <h3>
+            <Bell size={19} /> Notifications
+          </h3>
+
+          <button
+            className="primary-btn"
+            onClick={() => setShowNotifications(!showNotifications)}
+          >
+            {showNotifications ? "Close" : `View (${unreadCount} unread)`}
+          </button>
+        </div>
+
+        {showNotifications && (
+          <div style={{ marginTop: "14px" }}>
+            {notifications.map((notification, index) => {
+              const isRead = readNotifications.includes(index);
+
+              return (
+                <div
+                  key={index}
+                  style={{
+                    padding: "12px 0",
+                    borderBottom: "1px solid #ddd"
+                  }}
+                >
+                  <strong>
+                    {notification.title}
+                    {isRead ? " — Read" : " — New"}
+                  </strong>
+                  <p>{notification.message}</p>
+                  <small>{notification.category}</small>
+
+                  {!isRead && (
+                    <div>
+                      <button
+                        className="primary-btn"
+                        style={{ marginTop: "8px" }}
+                        onClick={() => markAsRead(index)}
+                      >
+                        Mark as read
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      <section className="feature-card" style={{ marginTop: "16px" }}>
+        <h3>
+          <Heart size={19} /> Driver's Daily Motivation
+        </h3>
+        <p style={{ marginTop: "12px", fontStyle: "italic" }}>
+          “{dailyQuote}”
+        </p>
+        <small>Daily inspiration from DriverCare AI</small>
+      </section>
+    </div>
+  );
+}
 function Stat({
   title,
   value,
