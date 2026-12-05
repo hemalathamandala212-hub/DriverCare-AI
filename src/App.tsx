@@ -703,52 +703,7 @@ case "Family Care": {
       )}
     </>
   );
-}
-```
-
-## 4. What to test
-
-After replacing the case, test these actions:
-
-{@body const tests = ["All eight Family Care cards open their own detail pages","Back button returns to all eight services","Scholarship link opens National Scholarship Portal","Family welfare link opens myScheme","Healthcare links open AP Health Department","Contact form adds and removes contacts","Budget calculator calculates income minus expenses","Women and child welfare links open government websites"]}
-{@body const [done,setDone] = DIL.useState([])}
-<box border radius="lg" padding={3} gap={3}>
-  <row justify="between" align="center">
-    **Family Care testing**
-    <text color="secondary" tabularNums>{done.length}/{tests.length}</text>
-  </row>
-  <box background="surface-tertiary" radius="full" height="7px" clip>
-    <box background="#16A34A" height="7px" radius="full" width={`${done.length / tests.length * 100}%`} />
-  </box>
-  {#each tests as item,i}
-    <checkbox key={i} checked={done.includes(i)} onChange={v=>setDone(old=>v?[...old,i]:old.filter(x=>x!==i))}>{item}</checkbox>
-  {/each}
-</box>
-
-**Commit message:**
-
-```text
-Add official resources and functional Family Care tools
-```
-
-One important limitation: these are official information links, not live integrations. The scheme portals own their application forms, current eligibility rules and decisions. For example, the National Scholarship Portal publishes the schemes available for the relevant academic year. <Cite refs={["turn537374search1","turn537374search6"]}/>
-
-Once this version builds successfully, the next improvement should be persistent, privacy-conscious storage for contacts and budgets, followed by verified Andhra Pradesh scheme listings.
-      
-
-        
-
-     
-                  
-
-                    
-              
-
-              
-                  
-              
-          
-        
+}     
         
 
 case "Health Care":
