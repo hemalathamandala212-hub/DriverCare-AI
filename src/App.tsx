@@ -121,7 +121,22 @@ function App() {
 
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
+  
+// Family Care navigation
+const [familyDetail, setFamilyDetail] = useState<string | null>(null);
 
+// Family emergency contacts
+const [familyContacts, setFamilyContacts] = useState<
+  { name: string; phone: string; relation: string }[]
+>([]);
+
+const [contactName, setContactName] = useState("");
+const [contactPhone, setContactPhone] = useState("");
+const [contactRelation, setContactRelation] = useState("Family member");
+
+// Family financial planning
+const [monthlyIncome, setMonthlyIncome] = useState("");
+const [monthlyExpenses, setMonthlyExpenses] = useState("");
   function addTransaction(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
@@ -139,6 +154,26 @@ function App() {
 
     setAmount("");
     setShowForm(false);
+  }
+  function addFamilyContact(e: FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+
+  if (!contactName.trim() || !contactPhone.trim()) {
+    return;
+  }
+
+  setFamilyContacts(old => [
+    ...old,
+    {
+      name: contactName.trim(),
+      phone: contactPhone.trim(),
+      relation: contactRelation
+    }
+  ]);
+
+  setContactName("");
+  setContactPhone("");
+  setContactRelation("Family member");
   }
 
   function askAssistant(e: FormEvent<HTMLFormElement>) {
@@ -260,47 +295,299 @@ function App() {
 
 
       
-case "Family Care":
-  return (
-    <PageContent
-      title="Behind every driver is a family. Every family matters."
-      intro="Supporting drivers' families through education, welfare resources, financial awareness and family wellbeing."
-      items={[
-        [
-          "Children's Education Support",
-          "Explore scholarships, educational assistance and learning opportunities."
-        ],
-        [
-          "Family Welfare Schemes",
-          "Discover government welfare programmes and family support resources."
-        ],
-        [
-          "Healthcare for Families",
-          "Explore healthcare awareness, medical facilities and insurance information."
-        ],
-        [
-          "Emergency Family Contacts",
-          "Keep important family and emergency contact information organised."
-        ],
-        [
-          "Family Financial Planning",
-          "Learn about household budgeting, savings and financial planning."
-        ],
-        [
-          "Women & Family Empowerment",
-          "Discover education, skill development and empowerment resources."
-        ],
-        [
-          "Child Welfare & Development",
-          "Explore child development, education and wellbeing resources."
-        ],
-        [
-          "Family Support Information",
-          "Find information about available community and social support services."
-        ]
-      ]}
-    />
+
+        
+case "Family Care": {
+  const familyServices = [
+    {
+      title: "Children's Education Support",
+      description: "Explore scholarships, educational assistance and learning opportunities.",
+      details: [
+        "Check scholarship opportunities offered by central and state governments.",
+        "Ask the child's school or college about fee concessions and financial assistance.",
+        "Keep academic records, identity documents and income certificates ready when applying.",
+        "Always confirm eligibility, deadlines and application requirements through the official scheme portal."
+      ]
+    },
+    {
+      title: "Family Welfare Schemes",
+      description: "Discover government welfare programmes and family support resources.",
+      details: [
+        "Explore eligible family welfare and social security programmes.",
+        "Check Andhra Pradesh state and central government welfare services.",
+        "Review eligibility conditions before applying.",
+        "Use official government portals or authorised service centres for applications."
+      ]
+    },
+    {
+      title: "Healthcare for Families",
+      description: "Explore healthcare awareness, medical facilities and insurance information.",
+      details: [
+        "Keep track of routine health checkups for family members.",
+        "Learn about eligible public healthcare and insurance programmes.",
+        "Keep medical prescriptions and reports organised in a safe place.",
+        "For urgent medical concerns, contact a qualified healthcare professional or emergency service."
+      ]
+    },
+    {
+      title: "Emergency Family Contacts",
+      description: "Keep important family and emergency contact information organised.",
+      details: [
+        "Add trusted family members and emergency contacts below.",
+        "Include the person's relationship to the driver.",
+        "Keep a separate offline copy of essential emergency numbers.",
+        "Do not enter sensitive information on a shared or public device."
+      ]
+    },
+    {
+      title: "Family Financial Planning",
+      description: "Learn about household budgeting, savings and financial planning.",
+      details: [
+        "Estimate the household's monthly income.",
+        "Record essential expenses such as food, education, housing and transport.",
+        "Plan savings according to your family's needs and circumstances.",
+        "Review the budget regularly and avoid sharing financial information publicly."
+      ]
+    },
+    {
+      title: "Women & Family Empowerment",
+      description: "Discover education, skill development and empowerment resources.",
+      details: [
+        "Explore vocational training and skill development programmes.",
+        "Look for recognised digital literacy and employment training.",
+        "Check eligible government programmes for women and families.",
+        "Use official institutions and trusted training providers."
+      ]
+    },
+    {
+      title: "Child Welfare & Development",
+      description: "Explore child development, education and wellbeing resources.",
+      details: [
+        "Support regular education and age-appropriate learning.",
+        "Learn about child nutrition, health and development.",
+        "Explore official child welfare and protection services.",
+        "Contact authorised child welfare services when a child needs assistance."
+      ]
+    },
+    {
+      title: "Family Support Information",
+      description: "Find information about available community and social support services.",
+      details: [
+        "Explore local community support and public service centres.",
+        "Ask the relevant government department about available assistance.",
+        "Check eligibility and required documents before visiting an office.",
+        "Use verified organisations and official information sources."
+      ]
+    }
+  ];
+
+  const selectedService = familyServices.find(
+    item => item.title === familyDetail
   );
+
+  return (
+    <>
+      <section className="page-intro">
+        <HeartHandshake size={36} />
+
+        <h2>
+          Behind every driver is a family. Every family matters.
+        </h2>
+
+        <p>
+          Supporting drivers' families through education, welfare
+          resources, financial awareness and family wellbeing.
+        </p>
+      </section>
+
+      {selectedService ? (
+        <>
+          <button
+            className="primary-btn"
+            onClick={() => setFamilyDetail(null)}
+          >
+            ← Back to Family Care
+          </button>
+
+          <section className="page-intro">
+            <Heart size={32} />
+            <h2>{selectedService.title}</h2>
+            <p>{selectedService.description}</p>
+          </section>
+
+          <div className="feature-card">
+            <h3>Information and guidance</h3>
+
+            <ul>
+              {selectedService.details.map((detail, index) => (
+                <li key={index}>{detail}</li>
+              ))}
+            </ul>
+          </div>
+
+          {selectedService.title === "Emergency Family Contacts" && (
+            <section className="feature-card">
+              <h3>Family Contact Organiser</h3>
+
+              <p>
+                Add trusted contacts for your own reference.
+                This demo stores entries only while this page remains open.
+              </p>
+
+              <form onSubmit={addFamilyContact}>
+                <input
+                  value={contactName}
+                  onChange={e => setContactName(e.target.value)}
+                  placeholder="Contact name"
+                  required
+                />
+
+                <input
+                  value={contactPhone}
+                  onChange={e => setContactPhone(e.target.value)}
+                  placeholder="Phone number"
+                  type="tel"
+                  required
+                />
+
+                <select
+                  value={contactRelation}
+                  onChange={e => setContactRelation(e.target.value)}
+                >
+                  <option>Family member</option>
+                  <option>Parent</option>
+                  <option>Spouse</option>
+                  <option>Sibling</option>
+                  <option>Other</option>
+                </select>
+
+                <button className="primary-btn" type="submit">
+                  <Plus size={18} />
+                  Add Contact
+                </button>
+              </form>
+
+              <h3>Saved Contacts ({familyContacts.length})</h3>
+
+              {familyContacts.length === 0 ? (
+                <p>No contacts added yet.</p>
+              ) : (
+                familyContacts.map((contact, index) => (
+                  <div className="feature-card" key={`${contact.name}-${index}`}>
+                    <h3>{contact.name}</h3>
+                    <p>{contact.relation}</p>
+                    <p>{contact.phone}</p>
+
+                    <button
+                      className="primary-btn"
+                      type="button"
+                      onClick={() =>
+                        setFamilyContacts(old =>
+                          old.filter((_, i) => i !== index)
+                        )
+                      }
+                    >
+                      Remove Contact
+                    </button>
+                  </div>
+                ))
+              )}
+            </section>
+          )}
+
+          {selectedService.title === "Family Financial Planning" && (
+            <section className="feature-card">
+              <h3>Monthly Family Budget Calculator</h3>
+
+              <p>Enter estimated monthly amounts in Indian rupees.</p>
+
+              <input
+                type="number"
+                min="0"
+                value={monthlyIncome}
+                onChange={e => setMonthlyIncome(e.target.value)}
+                placeholder="Monthly household income (₹)"
+              />
+
+              <input
+                type="number"
+                min="0"
+                value={monthlyExpenses}
+                onChange={e => setMonthlyExpenses(e.target.value)}
+                placeholder="Monthly household expenses (₹)"
+              />
+
+              <div className="stats-grid">
+                <Stat
+                  title="Monthly Income"
+                  value={Number(monthlyIncome) || 0}
+                  icon={ArrowDownRight}
+                />
+
+                <Stat
+                  title="Monthly Expenses"
+                  value={Number(monthlyExpenses) || 0}
+                  icon={ArrowUpRight}
+                />
+
+                <Stat
+                  title="Estimated Balance"
+                  value={
+                    (Number(monthlyIncome) || 0) -
+                    (Number(monthlyExpenses) || 0)
+                  }
+                  icon={Wallet}
+                />
+              </div>
+
+              <small>
+                This is a simple planning calculator, not financial advice.
+                Your entries are not saved after reloading the page.
+              </small>
+            </section>
+          )}
+
+          <button
+            className="primary-btn"
+            onClick={() => setFamilyDetail(null)}
+          >
+            Return to all Family Care services
+          </button>
+        </>
+      ) : (
+        <>
+          <div className="section-heading">
+            <h2>Explore Family Care Services</h2>
+            <p>
+              Select a service to view its information and available tools.
+            </p>
+          </div>
+
+          <div className="feature-grid">
+            {familyServices.map(item => (
+              <button
+                className="feature-card"
+                key={item.title}
+                onClick={() => setFamilyDetail(item.title)}
+              >
+                <div className="feature-icon green">
+                  <Heart size={24} />
+                </div>
+
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+
+                <span className="learn-more">
+                  Learn more →
+                </span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </>
+  );
+              }
         
 
 case "Health Care":
