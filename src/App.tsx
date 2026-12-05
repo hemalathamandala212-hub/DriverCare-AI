@@ -584,38 +584,61 @@ case "Safety":
     />
   );
         
+case "AI Assistant":
+  return (
+    <div className="assistant-box">
+      <Sparkles size={35} />
 
-      case "AI Assistant":
-        return (
-          <div className="assistant-box">
-            <Sparkles size={35} />
+      <h2>Welcome to DriverCare AI Assistant</h2>
 
-            <h2>DriverCare AI Assistant</h2>
-            <p>How can I help you today?</p>
+      <p>
+        Your personal information guide for drivers and their families.
+      </p>
 
-            <form onSubmit={askAssistant}>
-              <input
-                value={question}
-                onChange={e => setQuestion(e.target.value)}
-                placeholder="Ask about driver benefits, health, rest..."
-              />
-
-              <button className="primary-btn" type="submit">
-                Ask AI
-              </button>
-            </form>
-
-            {answer && (
-              <div className="answer">
-                {answer}
-              </div>
-            )}
-
-            <small>
-              Demo assistant. Not connected to a live AI model.
-            </small>
+      <div className="feature-grid">
+        {[
+          "Family welfare and education",
+          "Health and medical support",
+          "Rest and sleep awareness",
+          "Income and financial literacy",
+          "Driver jobs and career guidance",
+          "Government benefits and schemes",
+          "Driving documents and renewals",
+          "Road safety and emergency guidance"
+        ].map(item => (
+          <div className="feature-card" key={item}>
+            <Sparkles size={18} />
+            <p>{item}</p>
           </div>
-        );
+        ))}
+      </div>
+
+      <form onSubmit={askAssistant}>
+        <input
+          value={question}
+          onChange={e => setQuestion(e.target.value)}
+          placeholder="Ask about driver care, jobs, benefits..."
+        />
+
+        <button className="primary-btn" type="submit">
+          Ask AI
+        </button>
+      </form>
+
+      {answer && (
+        <div className="answer">
+          {answer}
+        </div>
+      )}
+
+      <small>
+        Demo assistant. Not connected to a live AI model.
+        Always verify important information with official organisations.
+      </small>
+    </div>
+  );
+        
+
 
       default:
         return null;
