@@ -3204,52 +3204,13 @@ case "Documents": {
 
     
 
-        
+        case "Safety":
+  return <SafetySection />;
         
 
         
         
-case "Safety":
-  return (
-    <PageContent
-      title="Every journey deserves a safe return."
-      intro="Helping drivers prepare for emergencies, understand road safety and access reliable assistance."
-      items={[
-        [
-          "Road Safety Awareness",
-          "Learn about traffic rules, safe driving practices and responsible road use."
-        ],
-        [
-          "Emergency Contacts",
-          "Keep important family and emergency contact information accessible."
-        ],
-        [
-          "Roadside Assistance",
-          "Find information about vehicle breakdown support and assistance services."
-        ],
-        [
-          "Hospital & Medical Support",
-          "Identify nearby hospitals and emergency medical facilities."
-        ],
-        [
-          "Accident Assistance Guidance",
-          "Understand basic steps for seeking help and reporting road incidents."
-        ],
-        [
-          "Vehicle Safety Checks",
-          "Learn about routine vehicle maintenance and safety inspections."
-        ],
-        [
-          "Driver Safety Education",
-          "Explore information about fatigue awareness, visibility and defensive driving."
-        ],
-        [
-          "Emergency Preparedness",
-          "Learn how to prepare important contacts and emergency information before travelling."
-        ]
-      ]}
-    />
-  );
+
         
 case "AI Assistant":
   return (
@@ -3674,6 +3635,360 @@ function DashboardTools({
     </div>
   );
 }
+
+function SafetySection() {
+  const [selected, setSelected] = useState<string | null>(null);
+  const [contacts, setContacts] = useState<
+    { name: string; phone: string; relation: string }[]
+  >([]);
+  const [contactName, setContactName] = useState("");
+  const [contactPhone, setContactPhone] = useState("");
+  const [contactRelation, setContactRelation] = useState("Family member");
+
+  const [checked, setChecked] = useState<Record<string, string[]>>({});
+
+  const services = [
+    {
+      title: "Road Safety Awareness",
+      description: "Learn about traffic rules, safe driving practices and responsible road use."
+    },
+    {
+      title: "Emergency Contacts",
+      description: "Keep important family and emergency contact information accessible."
+    },
+    {
+      title: "Roadside Assistance",
+      description: "Find information about vehicle breakdown support and assistance services."
+    },
+    {
+      title: "Hospital & Medical Support",
+      description: "Identify nearby hospitals and emergency medical facilities."
+    },
+    {
+      title: "Accident Assistance Guidance",
+      description: "Understand basic steps for seeking help and reporting road incidents."
+    },
+    {
+      title: "Vehicle Safety Checks",
+      description: "Learn about routine vehicle maintenance and safety inspections."
+    },
+    {
+      title: "Driver Safety Education",
+      description: "Explore information about fatigue awareness, visibility and defensive driving."
+    },
+    {
+      title: "Emergency Preparedness",
+      description: "Prepare important contacts and emergency information before travelling."
+    }
+  ];
+
+  const checklistData: Record<string, string[]> = {
+    "Road Safety Awareness": [
+      "Follow traffic signals and road signs",
+      "Wear the appropriate seat belt or helmet",
+      "Follow speed limits",
+      "Avoid distracted driving",
+      "Never drive under the influence of alcohol or drugs"
+    ],
+    "Vehicle Safety Checks": [
+      "Check tyre condition",
+      "Check brakes",
+      "Check headlights and indicators",
+      "Check mirrors and windscreen",
+      "Check fuel and essential fluids",
+      "Keep required vehicle documents available"
+    ],
+    "Driver Safety Education": [
+      "Plan adequate rest before a journey",
+      "Avoid driving when excessively tired",
+      "Use appropriate visibility equipment",
+      "Maintain a safe following distance",
+      "Stay alert to changing road conditions"
+    ],
+    "Emergency Preparedness": [
+      "Save emergency contact numbers",
+      "Keep family informed about your journey",
+      "Know how to contact emergency services",
+      "Keep essential vehicle information accessible",
+      "Know the location of nearby medical facilities"
+    ]
+  };
+
+  function toggleCheck(section: string, item: string) {
+    setChecked(previous => {
+      const current = previous[section] || [];
+      return {
+        ...previous,
+        [section]: current.includes(item)
+          ? current.filter(value => value !== item)
+          : [...current, item]
+      };
+    });
+  }
+
+  function addContact(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    if (!contactName.trim() || !contactPhone.trim()) return;
+
+    setContacts(previous => [
+      ...previous,
+      {
+        name: contactName.trim(),
+        phone: contactPhone.trim(),
+        relation: contactRelation
+      }
+    ]);
+
+    setContactName("");
+    setContactPhone("");
+    setContactRelation("Family member");
+  }
+
+  function removeContact(index: number) {
+    setContacts(previous => previous.filter((_, i) => i !== index));
+  }
+
+  const checklist = checklistData[selected || ""];
+
+  return (
+    <div>
+      <div className="section-heading">
+        <h2>Every journey deserves a safe return.</h2>
+        <p>
+          Helping drivers prepare for emergencies, understand road
+          safety and access reliable assistance.
+        </p>
+      </div>
+
+      {!selected ? (
+        <div className="feature-grid">
+          {services.map((service, index) => (
+            <div className="feature-card" key={service.title}>
+              <ShieldCheck size={26} />
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              <button
+                className="primary-btn"
+                onClick={() => setSelected(service.title)}
+              >
+                Learn more →
+              </button>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <section className="feature-card">
+          <button
+            className="primary-btn"
+            onClick={() => setSelected(null)}
+          >
+            ← Back to Safety
+          </button>
+
+          <h2 style={{ marginTop: "20px" }}>{selected}</h2>
+
+          {selected === "Emergency Contacts" && (
+            <>
+              <p>
+                Save useful contact details for quick reference.
+                These contacts stay in this page's current session.
+              </p>
+
+              <form onSubmit={addContact}>
+                <label>Contact name</label>
+                <input
+                  value={contactName}
+                  onChange={e => setContactName(e.target.value)}
+                  placeholder="Enter contact name"
+                  required
+                  style={{ width: "100%", margin: "8px 0" }}
+                />
+
+                <label>Phone number</label>
+                <input
+                  type="tel"
+                  value={contactPhone}
+                  onChange={e => setContactPhone(e.target.value)}
+                  placeholder="Enter phone number"
+                  required
+                  style={{ width: "100%", margin: "8px 0" }}
+                />
+
+                <label>Relationship</label>
+                <select
+                  value={contactRelation}
+                  onChange={e => setContactRelation(e.target.value)}
+                  style={{ width: "100%", margin: "8px 0" }}
+                >
+                  <option>Family member</option>
+                  <option>Friend</option>
+                  <option>Emergency contact</option>
+                  <option>Other</option>
+                </select>
+
+                <button className="primary-btn" type="submit">
+                  <Plus size={17} /> Add Contact
+                </button>
+              </form>
+
+              <h3 style={{ marginTop: "20px" }}>Saved Contacts</h3>
+
+              {contacts.length === 0 && (
+                <p>No contacts added yet.</p>
+              )}
+
+              {contacts.map((contact, index) => (
+                <div key={index} style={{ padding: "12px 0" }}>
+                  <strong>{contact.name}</strong>
+                  <p>{contact.relation}</p>
+                  <p>{contact.phone}</p>
+                  <a href={`tel:${contact.phone}`}>
+                    Call contact
+                  </a>
+                  <br />
+                  <button
+                    className="primary-btn"
+                    style={{ marginTop: "8px" }}
+                    onClick={() => removeContact(index)}
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))}
+            </>
+          )}
+
+          {selected === "Roadside Assistance" && (
+            <>
+              <p>
+                If your vehicle breaks down, move to a safe location
+                if possible, use hazard lights when appropriate and
+                contact an authorised roadside assistance provider.
+              </p>
+              <a
+                href="https://www.google.com/maps/search/roadside+assistance+near+me"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-btn"
+              >
+                Find Roadside Assistance <ArrowUpRight size={17} />
+              </a>
+            </>
+          )}
+
+          {selected === "Hospital & Medical Support" && (
+            <>
+              <p>
+                In a medical emergency, contact emergency services.
+                You can also locate nearby hospitals using Maps.
+              </p>
+              <a href="tel:112" className="primary-btn">
+                <HeartPulse size={17} /> Call Emergency 112
+              </a>
+              <br /><br />
+              <a
+                href="https://www.google.com/maps/search/hospitals+near+me"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-btn"
+              >
+                Find Nearby Hospitals <MapPin size={17} />
+              </a>
+            </>
+          )}
+
+          {selected === "Accident Assistance Guidance" && (
+            <>
+              <p><strong>If a road accident occurs:</strong></p>
+              <ul>
+                <li>Move away from immediate danger if it is safe to do so.</li>
+                <li>Contact emergency services using 112 when assistance is needed.</li>
+                <li>Request medical help for anyone who may be injured.</li>
+                <li>Share accurate location information with responders.</li>
+                <li>Follow instructions from emergency personnel.</li>
+                <li>Contact the relevant authorities and insurer as appropriate.</li>
+              </ul>
+              <a href="tel:112" className="primary-btn">
+                Call Emergency 112
+              </a>
+            </>
+          )}
+
+          {selected === "Road Safety Awareness" && (
+            <p>
+              Responsible driving includes obeying traffic signs,
+              respecting speed limits, avoiding distractions and
+              following applicable road safety rules.
+            </p>
+          )}
+
+          {selected === "Driver Safety Education" && (
+            <p>
+              Stay alert, plan rest breaks, maintain safe distances
+              and avoid driving when tired. Defensive driving helps
+              you respond to changing road conditions.
+            </p>
+          )}
+
+          {selected === "Emergency Preparedness" && (
+            <p>
+              Prepare emergency contacts, essential vehicle details
+              and journey information before travelling.
+            </p>
+          )}
+
+          {checklist && (
+            <div style={{ marginTop: "20px" }}>
+              <h3>Safety Checklist</h3>
+              {checklist.map(item => (
+                <label
+                  key={item}
+                  style={{
+                    display: "flex",
+                    gap: "10px",
+                    padding: "10px 0",
+                    alignItems: "center"
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={(checked[selected] || []).includes(item)}
+                    onChange={() => toggleCheck(selected, item)}
+                  />
+                  {item}
+                </label>
+              ))}
+              <p>
+                Completed: {(checked[selected] || []).length} / {checklist.length}
+              </p>
+            </div>
+          )}
+
+          <p style={{ marginTop: "20px" }}>
+            This information is for general awareness and does not
+            replace emergency services or professional advice.
+          </p>
+        </section>
+      )}
+
+      <section className="feature-card" style={{ marginTop: "24px" }}>
+        <h3><ShieldCheck size={22} /> Important Emergency Number</h3>
+        <p>
+          India Emergency Response Support System
+        </p>
+        <h2>112</h2>
+        <a href="tel:112" className="primary-btn">
+          Call 112
+        </a>
+        <p style={{ marginTop: "12px" }}>
+          Use 112 for emergency assistance in India.
+        </p>
+      </section>
+    </div>
+  );
+    }
+      
 function Stat({
   title,
   value,
