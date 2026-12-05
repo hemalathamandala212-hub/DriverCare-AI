@@ -155,6 +155,29 @@ const [benefitDetail, setBenefitDetail] = useState<string | null>(null);
 const [benefitChecklist, setBenefitChecklist] = useState<string[]>([]);
 const [benefitCategory, setBenefitCategory] = useState("All");
 const [benefitSearch, setBenefitSearch] = useState("");
+ // Documents section
+const [documentDetail, setDocumentDetail] = useState<string | null>(null);
+
+type DriverDocument = {
+  id: number;
+  type: string;
+  number: string;
+  expiry: string;
+  notes: string;
+};
+
+const [driverDocuments, setDriverDocuments] = useState<DriverDocument[]>(() => {
+  try {
+    return JSON.parse(localStorage.getItem("drivercare-documents") || "[]");
+  } catch {
+    return [];
+  }
+});
+
+const [documentType, setDocumentType] = useState("Driving Licence");
+const [documentNumber, setDocumentNumber] = useState("");
+const [documentExpiry, setDocumentExpiry] = useState("");
+const [documentNotes, setDocumentNotes] = useState(""); 
 // Jobs interactive tools
 const [jobSearch, setJobSearch] = useState("");
 const [jobLocation, setJobLocation] = useState("Andhra Pradesh");
@@ -219,6 +242,40 @@ function addHealthReminder(e: FormEvent<HTMLFormElement>) {
 
   setHealthReminders(prev => [...prev, newHealthReminder.trim()]);
   setNewHealthReminder("");
+}
+  function saveDriverDocument(e: FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+
+  if (!documentNumber.trim() || !documentExpiry) {
+    alert("Please enter the document number and expiry date.");
+    return;
+  }
+
+  const newDocument: DriverDocument = {
+    id: Date.now(),
+    type: documentType,
+    number: documentNumber.trim(),
+    expiry: documentExpiry,
+    notes: documentNotes.trim()
+  };
+
+  const updated = [...driverDocuments, newDocument];
+
+  setDriverDocuments(updated);
+  localStorage.setItem("drivercare-documents", JSON.stringify(updated));
+
+  setDocumentNumber("");
+  setDocumentExpiry("");
+  setDocumentNotes("");
+
+  alert("Document details saved successfully!");
+}
+
+function deleteDriverDocument(id: number) {
+  const updated = driverDocuments.filter(doc => doc.id !== id);
+
+  setDriverDocuments(updated);
+  localStorage.setItem("drivercare-documents", JSON.stringify(updated));
 }
 
 function removeHealthReminder(index: number) {
@@ -2980,45 +3037,176 @@ case "Benefits": {
 }     
         
 
+case "Documents": {
+  const documentTypes = [
+    "Driving Licence",
+    "Vehicle Registration Certificate",
+    "Vehicle Insurance",
+    "PUC Certificate",
+    "Permit & Fitness Certificate"
+  ];
+
+  const selectedDocument = documentTypes.find(
+    item => item === documentDetail
+  );
+
+  return (
+    <div>
+      <div className="section-heading">
+        <h2>Your documents. Your responsibility. Our guidance.</h2>
+        <p>
+          Keep important driving and vehicle documents organised
+          and stay aware of renewal requirements.
+        </p>
+      </div>
+
+      {!documentDetail ? (
+        <>
+          <div className="feature-grid">
+            {[
+              "Driving Licence",
+              "Vehicle Registration Certificate",
+              "Vehicle Insurance",
+              "PUC Certificate",
+              "Permit & Fitness Certificate",
+              "Document Renewal Reminders"
+            ].map((item, index) => (
+              <div className="feature-card" key={item}>
+                <FileText size={26} />
+                <h3>{item}</h3>
+                <p>
+                  {[
+                    "Keep track of driving licence details and validity.",
+                    "Organise your vehicle registration information.",
+                    "Track insurance details and renewal dates.",
+                    "Keep pollution certificate information organised.",
+                    "Understand applicable vehicle permit and fitness requirements.",
+                    "Stay aware of upcoming document expiry and renewal dates."
+                  ][index]}
+                </p>
+                <button
+                  className="primary-btn"
+                  onClick={() =>
+                    setDocumentDetail(
+                      index === 5 ? "Document Renewal Reminders" : item
+                    )
+                  }
+                >
+                  Learn more →
+                </button>
+              </div>
+            ))}
+          </div>
+
+          <section className="feature-card" style={{ marginTop: "24px" }}>
+            <h3>My Saved Documents</h3>
+            <p>
+              Documents you have entered in DriverCare AI.
+            </p>
+
+            <h2>{driverDocuments.length} Documents Saved</h2>
+
+            {driverDocuments.map(doc => (
+              <div
+                key={doc.id}
+                style={{
+                  padding: "12px 0",
+                  borderBottom: "1px solid #ddd"
+                }}
+              >
+                <strong>{doc.type}</strong>
+                <p>Document number: {doc.number}</p>
+                <p>Expiry date: {doc.expiry}</p>
+                {doc.notes && <p>Notes: {doc.notes}</p>}
+                <button
+                  className="primary-btn"
+                  onClick={() => deleteDriverDocument(doc.id)}
+                >
+                  Delete
+                </button>
+              </div>
+            ))}
+          </section>
+        </>
+      ) : (
+        <section className="feature-card">
+          <button
+            className="primary-btn"
+            onClick={() => setDocumentDetail(null)}
+          >
+            ← Back to Documents
+          </button>
+
+          <h2 style={{ marginTop: "20px" }}>
+            {selectedDocument || "Document Renewal Reminders"}
+          </h2>
+
+          <form onSubmit={saveDriverDocument}>
+            <label>Document type</label>
+            <select
+              value={documentType}
+              onChange={e => setDocumentType(e.target.value)}
+              style={{ width: "100%", margin: "10px 0" }}
+            >
+              {documentTypes.map(type => (
+                <option key={type} value={type}>{type}</option>
+              ))}
+            </select>
+
+            <label>Document number</label>
+            <input
+              value={documentNumber}
+              onChange={e => setDocumentNumber(e.target.value)}
+              placeholder="Enter document number"
+              required
+              style={{ width: "100%", margin: "10px 0" }}
+            />
+
+            <label>Expiry date</label>
+            <input
+              type="date"
+              value={documentExpiry}
+              onChange={e => setDocumentExpiry(e.target.value)}
+              required
+              style={{ width: "100%", margin: "10px 0" }}
+            />
+
+            <label>Additional notes</label>
+            <textarea
+              value={documentNotes}
+              onChange={e => setDocumentNotes(e.target.value)}
+              placeholder="Enter additional information"
+              style={{ width: "100%", margin: "10px 0" }}
+            />
+
+            <button type="submit" className="primary-btn">
+              <Plus size={17} /> Save Document
+            </button>
+          </form>
+
+          <p style={{ marginTop: "18px" }}>
+            Keep your original documents secure. DriverCare AI
+            stores the details you enter, not official document
+            copies or government records.
+          </p>
+        </section>
+      )}
+
+      <p style={{ marginTop: "24px" }}>
+        Always verify renewal dates and requirements with the
+        relevant official government authority.
+      </p>
+    </div>
+  );
+}
+        
         
 
     
 
         
         
-case "Documents":
-  return (
-    <PageContent
-      title="Your documents. Your responsibility. Our guidance."
-      intro="Keep important driving and vehicle documents organised and stay aware of renewal requirements."
-      items={[
-        [
-          "Driving Licence",
-          "Keep track of driving licence details and validity."
-        ],
-        [
-          "Vehicle Registration Certificate",
-          "Organise your vehicle registration information."
-        ],
-        [
-          "Vehicle Insurance",
-          "Track insurance details and renewal dates."
-        ],
-        [
-          "PUC Certificate",
-          "Keep pollution certificate information organised."
-        ],
-        [
-          "Permit & Fitness Certificate",
-          "Understand applicable vehicle permit and fitness requirements."
-        ],
-        [
-          "Document Renewal Reminders",
-          "Stay aware of upcoming document expiry and renewal dates."
-        ]
-      ]}
-    />
-  );
+
         
         
 case "Safety":
