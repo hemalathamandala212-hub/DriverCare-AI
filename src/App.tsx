@@ -1137,6 +1137,23 @@ case "AI Assistant":
               India
             </span>
           </div>
+                    {page !== "Dashboard" && (
+            <button
+              className="primary-btn"
+              style={{ marginBottom: "20px" }}
+              onClick={() => {
+                setPage("Dashboard");
+                setFamilyDetail(null);
+                setMenu(false);
+              }}
+            >
+              <Home size={18} />
+              Back to Home
+            </button>
+          )}
+
+          
+          
 
           {renderPage()}
 
