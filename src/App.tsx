@@ -125,6 +125,7 @@ function App() {
 // Family Care navigation
 const [familyDetail, setFamilyDetail] = useState<string | null>(null);
 
+  const [healthDetail, setHealthDetail] = useState<string | null>(null);
 // Family emergency contacts
 const [familyContacts, setFamilyContacts] = useState<
   { name: string; phone: string; relation: string }[]
@@ -693,50 +694,184 @@ case "Family Care": {
     </>
   );
 }     
+   
+case "Health Care": {
+  const healthServices = [
+    {
+      title: "Medical Facilities",
+      description: "Find information about hospitals, clinics and healthcare centres.",
+      details: [
+        "Identify nearby government hospitals and primary health centres.",
+        "Keep important hospital and doctor contact information accessible.",
+        "Check hospital services and timings before visiting.",
+        "For urgent medical needs, contact local emergency services."
+      ]
+    },
+    {
+      title: "Preventive Health Checkups",
+      description: "Understand routine health checkups and early health awareness.",
+      details: [
+        "Schedule regular health checkups with a qualified healthcare professional.",
+        "Discuss blood pressure, blood sugar and other relevant health checks.",
+        "Share your medical history and concerns with your doctor.",
+        "Follow professional advice about follow-up appointments."
+      ]
+    },
+    {
+      title: "Mental Wellbeing",
+      description: "Explore stress management, emotional wellbeing and support resources.",
+      details: [
+        "Make time for rest and activities that help you relax.",
+        "Stay connected with family and trusted people.",
+        "Talk to a qualified professional if stress becomes difficult to manage.",
+        "Maintain a healthy balance between work and personal life."
+      ]
+    },
+    {
+      title: "Nutrition & Healthy Living",
+      description: "Learn about balanced nutrition, hydration and healthy daily habits.",
+      details: [
+        "Choose balanced meals with a variety of food groups.",
+        "Drink safe water regularly.",
+        "Try to maintain regular meal timings.",
+        "Discuss individual dietary needs with a qualified professional."
+      ]
+    },
+    {
+      title: "Eye & Vision Care",
+      description: "Understand the importance of regular vision checkups.",
+      details: [
+        "Arrange regular eye examinations.",
+        "Use prescribed glasses or lenses as advised.",
+        "Avoid driving when your vision is unclear.",
+        "Seek professional attention for sudden changes in vision."
+      ]
+    },
+    {
+      title: "Occupational Health Awareness",
+      description: "Learn about health concerns associated with long working hours.",
+      details: [
+        "Take appropriate breaks during long working periods.",
+        "Use safe lifting and posture practices.",
+        "Avoid continuing work when unwell or excessively fatigued.",
+        "Seek medical advice about recurring work-related discomfort."
+      ]
+    },
+    {
+      title: "Health Insurance Awareness",
+      description: "Understand health insurance options and healthcare coverage.",
+      details: [
+        "Understand what a health insurance policy covers.",
+        "Check waiting periods, exclusions and policy limits.",
+        "Understand the cashless hospital network, if available.",
+        "Keep policy documents and insurer contact details accessible."
+      ]
+    },
+    {
+      title: "Medical Emergency Guidance",
+      description: "Learn how to identify emergencies and contact appropriate medical services.",
+      details: [
+        "Contact emergency services when immediate medical help is needed.",
+        "In India, call 112 for emergency assistance.",
+        "Share the person's location and essential information with responders.",
+        "Follow instructions from trained emergency personnel."
+      ]
+    }
+  ];
+
+  const selectedHealth = healthServices.find(
+    item => item.title === healthDetail
+  );
+
+  return (
+    <>
+      <section className="page-intro">
+        <HeartPulse size={36} />
+        <h2>A healthy driver. A healthier journey.</h2>
+        <p>
+          Supporting drivers with health awareness, preventive care
+          and access to medical information.
+        </p>
+      </section>
+
+      {selectedHealth ? (
+        <>
+          <button
+            className="primary-btn"
+            onClick={() => setHealthDetail(null)}
+          >
+            ← Back to Health Care
+          </button>
+
+          <section className="page-intro">
+            <HeartPulse size={32} />
+            <h2>{selectedHealth.title}</h2>
+            <p>{selectedHealth.description}</p>
+          </section>
+
+          <section className="feature-card">
+            <h3>Useful Information & Guidance</h3>
+
+            <ul>
+              {selectedHealth.details.map((detail, index) => (
+                <li key={index}>{detail}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="feature-card">
+            <h3>Important Health Reminder</h3>
+            <p>
+              DriverCare AI provides general health awareness
+              information. It does not diagnose conditions or
+              replace advice from qualified healthcare professionals.
+            </p>
+          </section>
+
+          <button
+            className="primary-btn"
+            onClick={() => setHealthDetail(null)}
+          >
+            ← Return to Health Care
+          </button>
+        </>
+      ) : (
+        <>
+          <div className="section-heading">
+            <h2>Explore Health Care Services</h2>
+            <p>
+              Select a service to explore useful health information
+              and guidance.
+            </p>
+          </div>
+
+          <div className="feature-grid">
+            {healthServices.map(item => (
+              <button
+                className="feature-card"
+                key={item.title}
+                onClick={() => setHealthDetail(item.title)}
+              >
+                <div className="feature-icon blue">
+                  <HeartPulse size={24} />
+                </div>
+
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+
+                <span className="learn-more">
+                  Explore service →
+                </span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </>
+  );
+}
         
 
-case "Health Care":
-  return (
-    <PageContent
-      title="A healthy driver. A healthier journey."
-      intro="Supporting drivers with health awareness, preventive care and access to medical information."
-      items={[
-        [
-          "Medical Facilities",
-          "Find information about hospitals, clinics and healthcare centres."
-        ],
-        [
-          "Preventive Health Checkups",
-          "Understand routine health checkups and early health awareness."
-        ],
-        [
-          "Mental Wellbeing",
-          "Explore stress management, emotional wellbeing and support resources."
-        ],
-        [
-          "Nutrition & Healthy Living",
-          "Learn about balanced nutrition, hydration and healthy daily habits."
-        ],
-        [
-          "Eye & Vision Care",
-          "Understand the importance of regular vision checkups."
-        ],
-        [
-          "Occupational Health Awareness",
-          "Learn about common health concerns associated with long working hours."
-        ],
-        [
-          "Health Insurance Awareness",
-          "Understand health insurance options and healthcare coverage."
-        ],
-        [
-          "Medical Emergency Guidance",
-          "Learn how to identify emergencies and contact appropriate medical services."
-        ]
-      ]}
-    />
-  );
-      
         
 case "Rest & Sleep":
   return (
