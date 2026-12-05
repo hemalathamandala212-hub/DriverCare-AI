@@ -294,89 +294,160 @@ const [monthlyExpenses, setMonthlyExpenses] = useState("");
         );
 
 
-      
-
-        
 case "Family Care": {
   const familyServices = [
     {
       title: "Children's Education Support",
-      description: "Explore scholarships, educational assistance and learning opportunities.",
+      description: "Scholarships, educational assistance and learning opportunities.",
       details: [
-        "Check scholarship opportunities offered by central and state governments.",
-        "Ask the child's school or college about fee concessions and financial assistance.",
-        "Keep academic records, identity documents and income certificates ready when applying.",
-        "Always confirm eligibility, deadlines and application requirements through the official scheme portal."
+        "Explore Central and State government scholarships.",
+        "Check scholarship eligibility and application dates.",
+        "Ask schools and colleges about fee concessions.",
+        "Keep academic records and required certificates ready."
+      ],
+      links: [
+        {
+          label: "National Scholarship Portal",
+          url: "https://scholarships.gov.in/"
+        },
+        {
+          label: "myScheme – Education Schemes",
+          url: "https://www.myscheme.gov.in/"
+        }
       ]
     },
     {
       title: "Family Welfare Schemes",
-      description: "Discover government welfare programmes and family support resources.",
+      description: "Government welfare programmes and family support resources.",
       details: [
-        "Explore eligible family welfare and social security programmes.",
-        "Check Andhra Pradesh state and central government welfare services.",
-        "Review eligibility conditions before applying.",
-        "Use official government portals or authorised service centres for applications."
+        "Discover government welfare programmes.",
+        "Explore Central and Andhra Pradesh schemes.",
+        "Check eligibility and required documents.",
+        "Follow the official application process."
+      ],
+      links: [
+        {
+          label: "myScheme – Find Government Schemes",
+          url: "https://www.myscheme.gov.in/"
+        },
+        {
+          label: "India Government Schemes",
+          url: "https://www.india.gov.in/my-government/schemes"
+        }
       ]
     },
     {
       title: "Healthcare for Families",
-      description: "Explore healthcare awareness, medical facilities and insurance information.",
+      description: "Healthcare awareness, medical facilities and insurance information.",
       details: [
-        "Keep track of routine health checkups for family members.",
-        "Learn about eligible public healthcare and insurance programmes.",
-        "Keep medical prescriptions and reports organised in a safe place.",
-        "For urgent medical concerns, contact a qualified healthcare professional or emergency service."
+        "Learn about preventive healthcare.",
+        "Explore maternal and child healthcare services.",
+        "Understand public healthcare programmes.",
+        "Contact qualified medical professionals for health concerns."
+      ],
+      links: [
+        {
+          label: "AP Health and Family Welfare",
+          url: "https://hmfw.ap.gov.in/"
+        },
+        {
+          label: "AP Health Programmes",
+          url: "https://hmfw.ap.gov.in/programs.aspx"
+        },
+        {
+          label: "myScheme – Healthcare Schemes",
+          url: "https://www.myscheme.gov.in/"
+        }
       ]
     },
     {
       title: "Emergency Family Contacts",
-      description: "Keep important family and emergency contact information organised.",
+      description: "Organise important family and emergency contact information.",
       details: [
-        "Add trusted family members and emergency contacts below.",
-        "Include the person's relationship to the driver.",
-        "Keep a separate offline copy of essential emergency numbers.",
-        "Do not enter sensitive information on a shared or public device."
-      ]
+        "Add trusted family members.",
+        "Record their relationship and phone number.",
+        "Remove outdated contacts when necessary.",
+        "Keep a separate offline copy of essential numbers."
+      ],
+      links: []
     },
     {
       title: "Family Financial Planning",
-      description: "Learn about household budgeting, savings and financial planning.",
+      description: "Household budgeting, savings and financial planning.",
       details: [
-        "Estimate the household's monthly income.",
-        "Record essential expenses such as food, education, housing and transport.",
-        "Plan savings according to your family's needs and circumstances.",
-        "Review the budget regularly and avoid sharing financial information publicly."
-      ]
+        "Estimate monthly household income.",
+        "Calculate household expenses.",
+        "Understand your estimated remaining balance.",
+        "Review your budget regularly."
+      ],
+      links: []
     },
     {
       title: "Women & Family Empowerment",
-      description: "Discover education, skill development and empowerment resources.",
+      description: "Education, skill development and empowerment resources.",
       details: [
-        "Explore vocational training and skill development programmes.",
-        "Look for recognised digital literacy and employment training.",
-        "Check eligible government programmes for women and families.",
-        "Use official institutions and trusted training providers."
+        "Explore skill development opportunities.",
+        "Discover vocational training resources.",
+        "Learn about women's welfare programmes.",
+        "Explore entrepreneurship and employment support."
+      ],
+      links: [
+        {
+          label: "AP Skill Development – Naipunyam",
+          url: "https://naipunyam.ap.gov.in/"
+        },
+        {
+          label: "AP Women & Child Welfare",
+          url: "https://visakhapatnam.ap.gov.in/women-child-welfare/"
+        },
+        {
+          label: "Government Welfare Schemes",
+          url: "https://www.myscheme.gov.in/"
+        }
       ]
     },
     {
       title: "Child Welfare & Development",
-      description: "Explore child development, education and wellbeing resources.",
+      description: "Child development, education, nutrition and wellbeing.",
       details: [
-        "Support regular education and age-appropriate learning.",
-        "Learn about child nutrition, health and development.",
-        "Explore official child welfare and protection services.",
-        "Contact authorised child welfare services when a child needs assistance."
+        "Learn about child nutrition and development.",
+        "Explore Anganwadi and early childhood education information.",
+        "Understand child protection services.",
+        "Find official child welfare information."
+      ],
+      links: [
+        {
+          label: "AP Women & Child Welfare",
+          url: "https://visakhapatnam.ap.gov.in/women-child-welfare/"
+        },
+        {
+          label: "AP Health and Child Programmes",
+          url: "https://hmfw.ap.gov.in/programs.aspx"
+        },
+        {
+          label: "India Government Schemes",
+          url: "https://www.india.gov.in/my-government/schemes"
+        }
       ]
     },
     {
       title: "Family Support Information",
-      description: "Find information about available community and social support services.",
+      description: "Community resources and social support information.",
       details: [
-        "Explore local community support and public service centres.",
-        "Ask the relevant government department about available assistance.",
-        "Check eligibility and required documents before visiting an office.",
-        "Use verified organisations and official information sources."
+        "Explore government support programmes.",
+        "Find relevant welfare departments.",
+        "Check available community services.",
+        "Verify application requirements through official authorities."
+      ],
+      links: [
+        {
+          label: "myScheme – Government Support Finder",
+          url: "https://www.myscheme.gov.in/"
+        },
+        {
+          label: "India Government Services",
+          url: "https://www.india.gov.in/"
+        }
       ]
     }
   ];
@@ -389,14 +460,12 @@ case "Family Care": {
     <>
       <section className="page-intro">
         <HeartHandshake size={36} />
-
         <h2>
           Behind every driver is a family. Every family matters.
         </h2>
-
         <p>
-          Supporting drivers' families through education, welfare
-          resources, financial awareness and family wellbeing.
+          Supporting drivers' families through education,
+          welfare resources, financial awareness and family wellbeing.
         </p>
       </section>
 
@@ -415,23 +484,52 @@ case "Family Care": {
             <p>{selectedService.description}</p>
           </section>
 
-          <div className="feature-card">
-            <h3>Information and guidance</h3>
+          <section className="feature-card">
+            <h3>What you can do here</h3>
 
             <ul>
               {selectedService.details.map((detail, index) => (
                 <li key={index}>{detail}</li>
               ))}
             </ul>
-          </div>
+          </section>
+
+          {selectedService.links.length > 0 && (
+            <section className="feature-card">
+              <h3>Official Government Resources</h3>
+
+              <p>
+                Open these official websites to check current
+                scheme information, eligibility and application details.
+              </p>
+
+              {selectedService.links.map(link => (
+                <p key={link.url}>
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="learn-more"
+                  >
+                    {link.label} ↗
+                  </a>
+                </p>
+              ))}
+
+              <small>
+                DriverCare AI is an information platform.
+                Applications and eligibility decisions are handled
+                by the respective government departments.
+              </small>
+            </section>
+          )}
 
           {selectedService.title === "Emergency Family Contacts" && (
             <section className="feature-card">
               <h3>Family Contact Organiser</h3>
 
               <p>
-                Add trusted contacts for your own reference.
-                This demo stores entries only while this page remains open.
+                Add trusted contacts for your reference.
               </p>
 
               <form onSubmit={addFamilyContact}>
@@ -473,7 +571,10 @@ case "Family Care": {
                 <p>No contacts added yet.</p>
               ) : (
                 familyContacts.map((contact, index) => (
-                  <div className="feature-card" key={`${contact.name}-${index}`}>
+                  <div
+                    className="feature-card"
+                    key={`${contact.name}-${index}`}
+                  >
                     <h3>{contact.name}</h3>
                     <p>{contact.relation}</p>
                     <p>{contact.phone}</p>
@@ -492,6 +593,11 @@ case "Family Care": {
                   </div>
                 ))
               )}
+
+              <small>
+                Demo storage only. Contacts are not uploaded or
+                saved permanently.
+              </small>
             </section>
           )}
 
@@ -499,14 +605,14 @@ case "Family Care": {
             <section className="feature-card">
               <h3>Monthly Family Budget Calculator</h3>
 
-              <p>Enter estimated monthly amounts in Indian rupees.</p>
+              <p>Enter estimated monthly amounts in ₹.</p>
 
               <input
                 type="number"
                 min="0"
                 value={monthlyIncome}
                 onChange={e => setMonthlyIncome(e.target.value)}
-                placeholder="Monthly household income (₹)"
+                placeholder="Monthly income (₹)"
               />
 
               <input
@@ -514,7 +620,7 @@ case "Family Care": {
                 min="0"
                 value={monthlyExpenses}
                 onChange={e => setMonthlyExpenses(e.target.value)}
-                placeholder="Monthly household expenses (₹)"
+                placeholder="Monthly expenses (₹)"
               />
 
               <div className="stats-grid">
@@ -540,9 +646,19 @@ case "Family Care": {
                 />
               </div>
 
+              <button
+                className="primary-btn"
+                onClick={() => {
+                  setMonthlyIncome("");
+                  setMonthlyExpenses("");
+                }}
+              >
+                Reset Budget
+              </button>
+
               <small>
-                This is a simple planning calculator, not financial advice.
-                Your entries are not saved after reloading the page.
+                This is a basic planning calculator.
+                Entries are not permanently saved.
               </small>
             </section>
           )}
@@ -551,7 +667,7 @@ case "Family Care": {
             className="primary-btn"
             onClick={() => setFamilyDetail(null)}
           >
-            Return to all Family Care services
+            Return to Family Care
           </button>
         </>
       ) : (
@@ -559,7 +675,7 @@ case "Family Care": {
           <div className="section-heading">
             <h2>Explore Family Care Services</h2>
             <p>
-              Select a service to view its information and available tools.
+              Select any service to explore its features and resources.
             </p>
           </div>
 
@@ -578,7 +694,7 @@ case "Family Care": {
                 <p>{item.description}</p>
 
                 <span className="learn-more">
-                  Learn more →
+                  Explore service →
                 </span>
               </button>
             ))}
@@ -587,7 +703,52 @@ case "Family Care": {
       )}
     </>
   );
-              }
+}
+```
+
+## 4. What to test
+
+After replacing the case, test these actions:
+
+{@body const tests = ["All eight Family Care cards open their own detail pages","Back button returns to all eight services","Scholarship link opens National Scholarship Portal","Family welfare link opens myScheme","Healthcare links open AP Health Department","Contact form adds and removes contacts","Budget calculator calculates income minus expenses","Women and child welfare links open government websites"]}
+{@body const [done,setDone] = DIL.useState([])}
+<box border radius="lg" padding={3} gap={3}>
+  <row justify="between" align="center">
+    **Family Care testing**
+    <text color="secondary" tabularNums>{done.length}/{tests.length}</text>
+  </row>
+  <box background="surface-tertiary" radius="full" height="7px" clip>
+    <box background="#16A34A" height="7px" radius="full" width={`${done.length / tests.length * 100}%`} />
+  </box>
+  {#each tests as item,i}
+    <checkbox key={i} checked={done.includes(i)} onChange={v=>setDone(old=>v?[...old,i]:old.filter(x=>x!==i))}>{item}</checkbox>
+  {/each}
+</box>
+
+**Commit message:**
+
+```text
+Add official resources and functional Family Care tools
+```
+
+One important limitation: these are official information links, not live integrations. The scheme portals own their application forms, current eligibility rules and decisions. For example, the National Scholarship Portal publishes the schemes available for the relevant academic year. <Cite refs={["turn537374search1","turn537374search6"]}/>
+
+Once this version builds successfully, the next improvement should be persistent, privacy-conscious storage for contacts and budgets, followed by verified Andhra Pradesh scheme listings.
+      
+
+        
+
+     
+                  
+
+                    
+              
+
+              
+                  
+              
+          
+        
         
 
 case "Health Care":
