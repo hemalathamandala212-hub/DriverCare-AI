@@ -137,13 +137,15 @@ const [healthQuestion, setHealthQuestion] = useState("");
 const [healthAnswer, setHealthAnswer] = useState("");
   // Rest & Sleep navigation
 const [restDetail, setRestDetail] = useState<string | null>(null);
-
+  
 // Rest & Sleep tools
 const [restReminders, setRestReminders] = useState<string[]>([]);
 const [newRestReminder, setNewRestReminder] = useState("");
 const [restChecklist, setRestChecklist] = useState<string[]>([]);
 const [journeyHours, setJourneyHours] = useState("4");
 const [restNotes, setRestNotes] = useState("");
+  // Income section navigation
+const [incomeDetail, setIncomeDetail] = useState<string | null>(null);
 // Family emergency contacts
 const [familyContacts, setFamilyContacts] = useState<
   { name: string; phone: string; relation: string }[]
@@ -1698,51 +1700,329 @@ case "Rest & Sleep": {
     </>
   );
 }
-        
-        
-case "Income":
+
+ case "Income": {
+  const incomeServices = [
+    {
+      title: "Income Tracking",
+      description: "Record and understand your earnings.",
+      details: [
+        "Record income received from driving work.",
+        "Keep a record of payment dates.",
+        "Compare earnings across different periods.",
+        "Keep payment receipts and transaction records."
+      ]
+    },
+    {
+      title: "Expense Tracking",
+      description: "Understand and monitor everyday expenses.",
+      details: [
+        "Record fuel and vehicle-related expenses.",
+        "Track maintenance and repair costs.",
+        "Record food and other work-related expenses.",
+        "Review expenses regularly."
+      ]
+    },
+    {
+      title: "Financial Literacy",
+      description: "Learn budgeting, savings and money management.",
+      details: [
+        "Understand income and expenses.",
+        "Learn the importance of budgeting.",
+        "Build an emergency savings habit.",
+        "Understand basic banking and digital payments."
+      ]
+    },
+    {
+      title: "Fair Payment Awareness",
+      description: "Understand fair payment practices and earnings records.",
+      details: [
+        "Understand the payment terms agreed with your employer.",
+        "Keep payment receipts and work records.",
+        "Check payment statements carefully.",
+        "Raise payment concerns through appropriate official channels."
+      ]
+    },
+    {
+      title: "Savings & Budgeting",
+      description: "Plan your monthly budget and build savings habits.",
+      details: [
+        "List your monthly income.",
+        "Identify essential and non-essential expenses.",
+        "Set realistic savings goals.",
+        "Review your budget regularly."
+      ]
+    },
+    {
+      title: "Earnings Management",
+      description: "Understand your earnings and everyday financial responsibilities.",
+      details: [
+        "Maintain organised earnings records.",
+        "Understand regular and variable income.",
+        "Plan for vehicle maintenance expenses.",
+        "Keep important financial documents accessible."
+      ]
+    }
+  ];
+
+  const selectedIncome = incomeServices.find(
+    item => item.title === incomeDetail
+  );
+
+  const remaining = income - expenses;
+
   return (
     <>
-      <PageContent
-        title="Your work. Your earnings."
-        intro="Understand your income, know your payment rights and build better financial habits."
-        items={[
-          ["Income Tracking", `Recorded income: ₹${income}`],
-          ["Expense Tracking", `Recorded expenses: ₹${expenses}`],
-          ["Financial Literacy", "Learn budgeting, savings and money management."],
-          ["Fair Payment Awareness", "Understand fair payment practices and keep clear earnings records."],
-          ["Savings & Budgeting", "Plan your monthly budget and build savings habits."],
-          ["Earnings Management", "Understand your earnings and everyday financial responsibilities."]
-        ]}
-      />
+      <section className="page-intro">
+        <Wallet size={36} />
+        <h2>Your work. Your earnings.</h2>
+        <p>
+          Understand your income, know your payment rights
+          and build better financial habits.
+        </p>
+      </section>
 
-      <div className="stats-grid">
-        <Stat
-          title="Total Income"
-          value={income}
-          icon={ArrowDownRight}
-        />
-        <Stat
-          title="Total Expenses"
-          value={expenses}
-          icon={ArrowUpRight}
-        />
-        <Stat
-          title="Remaining"
-          value={income - expenses}
-          icon={Wallet}
-        />
-      </div>
+      {!selectedIncome ? (
+        <>
+          <div className="section-heading">
+            <h2>Explore Income Services</h2>
+            <p>
+              Manage earnings, expenses and financial awareness.
+            </p>
+          </div>
 
-      <button
-        className="primary-btn"
-        onClick={() => setShowForm(true)}
-      >
-        <Plus size={18} />
-        Add Income / Expense
-      </button>
+          <div className="feature-grid">
+            {incomeServices.map(item => (
+              <button
+                className="feature-card"
+                key={item.title}
+                onClick={() => setIncomeDetail(item.title)}
+              >
+                <div className="feature-icon blue">
+                  <Wallet size={24} />
+                </div>
+
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+
+                <span className="learn-more">
+                  Learn more →
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div className="stats-grid">
+            <Stat
+              label="Total Income"
+              value={`₹${income.toLocaleString("en-IN")}`}
+              icon={<ArrowUpRight size={20} />}
+            />
+
+            <Stat
+              label="Total Expenses"
+              value={`₹${expenses.toLocaleString("en-IN")}`}
+              icon={<ArrowDownRight size={20} />}
+            />
+
+            <Stat
+              label="Remaining"
+              value={`₹${remaining.toLocaleString("en-IN")}`}
+              icon={<Wallet size={20} />}
+            />
+          </div>
+
+          <section className="feature-card">
+            <h3>Add Income / Expense</h3>
+            <p>
+              Record a transaction to update your financial overview.
+            </p>
+
+            <form onSubmit={addTransaction}>
+              <label>Transaction Type</label>
+
+              <select
+                className="form-input"
+                value={kind}
+                onChange={e => setKind(e.target.value as typeof kind)}
+              >
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+
+              <label>Amount (₹)</label>
+
+              <input
+                className="form-input"
+                type="number"
+                min="1"
+                step="0.01"
+                placeholder="Enter amount"
+                value={amount}
+                onChange={e => setAmount(e.target.value)}
+                required
+              />
+
+              <button type="submit" className="primary-btn">
+                <Plus size={18} />
+                Add Transaction
+              </button>
+            </form>
+          </section>
+        </>
+      ) : (
+        <>
+          <button
+            className="primary-btn"
+            onClick={() => setIncomeDetail(null)}
+          >
+            ← Back to Income
+          </button>
+
+          <section className="page-intro">
+            <Wallet size={32} />
+            <h2>{selectedIncome.title}</h2>
+            <p>{selectedIncome.description}</p>
+          </section>
+
+          <section className="feature-card">
+            <h3>Useful Information & Guidance</h3>
+
+            <ul>
+              {selectedIncome.details.map((detail, index) => (
+                <li key={index}>{detail}</li>
+              ))}
+            </ul>
+          </section>
+
+          {incomeDetail === "Income Tracking" && (
+            <section className="feature-card">
+              <h3>Your Earnings Overview</h3>
+
+              <h2>
+                ₹{income.toLocaleString("en-IN")}
+              </h2>
+
+              <p>Total recorded income</p>
+
+              <button
+                className="primary-btn"
+                onClick={() => setIncomeDetail(null)}
+              >
+                Add or View Transactions
+              </button>
+            </section>
+          )}
+
+          {incomeDetail === "Expense Tracking" && (
+            <section className="feature-card">
+              <h3>Your Expense Overview</h3>
+
+              <h2>
+                ₹{expenses.toLocaleString("en-IN")}
+              </h2>
+
+              <p>Total recorded expenses</p>
+
+              <button
+                className="primary-btn"
+                onClick={() => setIncomeDetail(null)}
+              >
+                Add or View Transactions
+              </button>
+            </section>
+          )}
+
+          {incomeDetail === "Financial Literacy" && (
+            <section className="feature-card">
+              <h3>Basic Financial Learning</h3>
+
+              <ul>
+                <li>Income means money received.</li>
+                <li>Expenses mean money spent.</li>
+                <li>Savings are money set aside for future needs.</li>
+                <li>A budget helps organise income and expenses.</li>
+                <li>Emergency savings can help with unexpected costs.</li>
+              </ul>
+            </section>
+          )}
+
+          {incomeDetail === "Fair Payment Awareness" && (
+            <section className="feature-card">
+              <h3>Payment Rights Awareness</h3>
+
+              <ul>
+                <li>Understand your agreed payment terms.</li>
+                <li>Keep work and payment records.</li>
+                <li>Request clear payment statements.</li>
+                <li>Keep evidence of payments received.</li>
+                <li>Seek help through appropriate labour authorities if necessary.</li>
+              </ul>
+            </section>
+          )}
+
+          {incomeDetail === "Savings & Budgeting" && (
+            <section className="feature-card">
+              <h3>Your Current Budget</h3>
+
+              <p>
+                Total income: ₹{income.toLocaleString("en-IN")}
+              </p>
+
+              <p>
+                Total expenses: ₹{expenses.toLocaleString("en-IN")}
+              </p>
+
+              <h3>
+                Remaining: ₹{remaining.toLocaleString("en-IN")}
+              </h3>
+
+              <p>
+                This is a basic calculation using your recorded
+                transactions, not a complete monthly budget.
+              </p>
+            </section>
+          )}
+
+          {incomeDetail === "Earnings Management" && (
+            <section className="feature-card">
+              <h3>Earnings Management Checklist</h3>
+
+              {[
+                "Record daily earnings",
+                "Keep payment receipts",
+                "Track vehicle maintenance expenses",
+                "Review monthly income",
+                "Organise financial documents"
+              ].map(item => (
+                <label
+                  key={item}
+                  style={{ display: "block", margin: "12px 0" }}
+                >
+                  <input type="checkbox" />
+                  {" "}{item}
+                </label>
+              ))}
+            </section>
+          )}
+
+          <section className="feature-card">
+            <h3>DriverCare Financial Reminder</h3>
+
+            <p>
+              Keep your financial records accurate and protect
+              personal banking information. DriverCare AI provides
+              general financial education, not professional
+              financial or legal advice.
+            </p>
+          </section>
+        </>
+      )}
     </>
   );
+              }       
+        
+
       
         
         
