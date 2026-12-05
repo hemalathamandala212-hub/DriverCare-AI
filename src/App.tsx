@@ -1813,24 +1813,24 @@ case "Rest & Sleep": {
           </div>
 
           <div className="stats-grid">
-            <Stat
-              label="Total Income"
-              value={`₹${income.toLocaleString("en-IN")}`}
-              icon={<ArrowUpRight size={20} />}
-            />
+  <div className="feature-card">
+    <ArrowUpRight size={22} />
+    <h3>Total Income</h3>
+    <h2>₹{income.toLocaleString("en-IN")}</h2>
+  </div>
 
-            <Stat
-              label="Total Expenses"
-              value={`₹${expenses.toLocaleString("en-IN")}`}
-              icon={<ArrowDownRight size={20} />}
-            />
+  <div className="feature-card">
+    <ArrowDownRight size={22} />
+    <h3>Total Expenses</h3>
+    <h2>₹{expenses.toLocaleString("en-IN")}</h2>
+  </div>
 
-            <Stat
-              label="Remaining"
-              value={`₹${remaining.toLocaleString("en-IN")}`}
-              icon={<Wallet size={20} />}
-            />
-          </div>
+  <div className="feature-card">
+    <Wallet size={22} />
+    <h3>Remaining</h3>
+    <h2>₹{remaining.toLocaleString("en-IN")}</h2>
+  </div>
+</div>
 
           <section className="feature-card">
             <h3>Add Income / Expense</h3>
