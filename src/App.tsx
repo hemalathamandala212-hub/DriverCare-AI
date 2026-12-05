@@ -329,19 +329,91 @@ function removeRestReminder(index: number) {
   setRestReminders(prev => prev.filter((_, i) => i !== index));
 }
   
-  function askAssistant(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  
+function askAssistant(e: FormEvent<HTMLFormElement>) {
+  e.preventDefault();
 
-    if (!question.trim()) {
-      return;
-    }
+  const q = question.trim().toLowerCase();
 
-    setAnswer(
-      "Thank you for contacting DriverCare AI. Please explore our Family Care, Health Care, Rest & Sleep and Benefits sections. This starter assistant is not connected to live AI services. Always verify important information with official organisations."
-    );
-
-    setQuestion("");
+  if (!q) {
+    setAnswer("Please enter a question first.");
+    return;
   }
+
+  let response = "";
+
+  if (q.includes("family") || q.includes("child") || q.includes("education")) {
+    response =
+      "Family Care: DriverCare AI encourages family wellbeing, children's education planning and keeping emergency contacts accessible. Explore the Family Care section for more information.";
+  } else if (
+    q.includes("health") ||
+    q.includes("hospital") ||
+    q.includes("medical") ||
+    q.includes("insurance")
+  ) {
+    response =
+      "Health Care: Regular health checkups, balanced nutrition and access to medical support are important. For emergencies in India, call 112. For personal medical concerns, consult a qualified healthcare professional.";
+  } else if (
+    q.includes("sleep") ||
+    q.includes("rest") ||
+    q.includes("tired") ||
+    q.includes("fatigue")
+  ) {
+    response =
+      "Rest & Sleep: Adequate sleep and rest breaks support driver wellbeing and road safety. Avoid driving when excessively tired. Visit the Rest & Sleep section for awareness and planning tools.";
+  } else if (
+    q.includes("income") ||
+    q.includes("money") ||
+    q.includes("saving") ||
+    q.includes("expense")
+  ) {
+    response =
+      "Income: Track earnings and expenses, plan a realistic household budget and build savings when possible. Visit the Income section for financial literacy tools.";
+  } else if (
+    q.includes("job") ||
+    q.includes("career") ||
+    q.includes("employment") ||
+    q.includes("skill")
+  ) {
+    response =
+      "Jobs & Careers: Explore employment opportunities through the National Career Service at https://www.ncs.gov.in/. Check job details and employer authenticity before applying.";
+  } else if (
+    q.includes("scheme") ||
+    q.includes("benefit") ||
+    q.includes("government") ||
+    q.includes("welfare")
+  ) {
+    response =
+      "Government Benefits: Explore schemes and check eligibility through https://www.myscheme.gov.in/ and Andhra Pradesh government services at https://www.ap.gov.in/. Eligibility depends on official rules.";
+  } else if (
+    q.includes("document") ||
+    q.includes("licence") ||
+    q.includes("license") ||
+    q.includes("insurance") ||
+    q.includes("puc") ||
+    q.includes("permit")
+  ) {
+    response =
+      "Documents: Keep your driving licence, vehicle registration certificate, insurance and applicable PUC and permit documents up to date. Visit https://parivahan.gov.in/ for official transport-related services.";
+  } else if (
+    q.includes("accident") ||
+    q.includes("emergency") ||
+    q.includes("road") ||
+    q.includes("safety")
+  ) {
+    response =
+      "Road Safety: Follow traffic rules, avoid distractions and use appropriate safety equipment. In an emergency in India, call 112 and share your location with responders.";
+  } else if (q.includes("contact") || q.includes("drivercare")) {
+    response =
+      "Welcome to DriverCare AI! Explore Family Care, Health Care, Rest & Sleep, Income, Jobs, Benefits, Documents and Safety from the main menu.";
+  } else {
+    response =
+      "Thank you for your question. I can currently help with family welfare, health, rest and sleep, income, jobs, government benefits, driving documents and road safety. Please try asking about one of these topics.";
+  }
+
+  setAnswer(response);
+}
+  
 
   
   function renderPage() {
@@ -3208,64 +3280,104 @@ case "Documents": {
   return <SafetySection />;
         
 
-        
-        
-
-        
 case "AI Assistant":
   return (
-    <div className="assistant-box">
-      <Sparkles size={35} />
-
-      <h2>Welcome to DriverCare AI Assistant</h2>
-
-      <p>
-        Your personal information guide for drivers and their families.
-      </p>
-
-      <div className="feature-grid">
-        {[
-          "Family welfare and education",
-          "Health and medical support",
-          "Rest and sleep awareness",
-          "Income and financial literacy",
-          "Driver jobs and career guidance",
-          "Government benefits and schemes",
-          "Driving documents and renewals",
-          "Road safety and emergency guidance"
-        ].map(item => (
-          <div className="feature-card" key={item}>
-            <Sparkles size={18} />
-            <p>{item}</p>
-          </div>
-        ))}
+    <div>
+      <div className="section-heading">
+        <h2>Welcome to DriverCare AI Assistant</h2>
+        <p>
+          Your personal information guide for drivers and their families.
+        </p>
       </div>
 
-      <form onSubmit={askAssistant}>
-        <input
-          value={question}
-          onChange={e => setQuestion(e.target.value)}
-          placeholder="Ask about driver care, jobs, benefits..."
-        />
-
-        <button className="primary-btn" type="submit">
-          Ask AI
-        </button>
-      </form>
-
-      {answer && (
-        <div className="answer">
-          {answer}
+      <section className="feature-card">
+        <div style={{ textAlign: "center", marginBottom: "20px" }}>
+          <Sparkles size={42} />
+          <h2>How can I help you today?</h2>
+          <p>
+            Ask questions about driver care, family welfare and support.
+          </p>
         </div>
-      )}
 
-      <small>
-        Demo assistant. Not connected to a live AI model.
+        <h3>Explore topics</h3>
+
+        <div className="feature-grid">
+          {[
+            "Family welfare and education",
+            "Health and medical support",
+            "Rest and sleep awareness",
+            "Income and financial literacy",
+            "Driver jobs and career guidance",
+            "Government benefits and schemes",
+            "Driving documents and renewals",
+            "Road safety and emergency guidance"
+          ].map(topic => (
+            <button
+              key={topic}
+              className="feature-card"
+              onClick={() => {
+                setQuestion(topic);
+                setAnswer("");
+              }}
+            >
+              {topic}
+            </button>
+          ))}
+        </div>
+
+        <form onSubmit={askAssistant} style={{ marginTop: "24px" }}>
+          <label htmlFor="drivercare-question">
+            Ask DriverCare AI
+          </label>
+
+          <input
+            id="drivercare-question"
+            value={question}
+            onChange={e => setQuestion(e.target.value)}
+            placeholder="Ask about driver care, jobs, benefits..."
+            style={{ width: "100%", margin: "12px 0" }}
+          />
+
+          <button type="submit" className="primary-btn">
+            <Sparkles size={18} /> Ask AI
+          </button>
+        </form>
+
+        {answer && (
+          <div
+            className="feature-card"
+            style={{ marginTop: "20px" }}
+          >
+            <h3>
+              <HeartHandshake size={20} /> DriverCare AI Answer
+            </h3>
+            <p style={{ whiteSpace: "pre-wrap" }}>{answer}</p>
+
+            <button
+              className="primary-btn"
+              onClick={() => {
+                setQuestion("");
+                setAnswer("");
+              }}
+            >
+              Ask Another Question
+            </button>
+          </div>
+        )}
+      </section>
+
+      <p style={{ marginTop: "20px" }}>
+        Demo information assistant. Not connected to a live AI model.
         Always verify important information with official organisations.
-      </small>
+      </p>
     </div>
   );
         
+        
+        
+
+        
+
 
 
       default:
