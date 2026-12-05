@@ -148,7 +148,13 @@ const [restNotes, setRestNotes] = useState("");
 const [incomeDetail, setIncomeDetail] = useState<string | null>(null);
   // Jobs section navigation
 const [jobDetail, setJobDetail] = useState<string | null>(null);
+// Benefits section navigation
+const [benefitDetail, setBenefitDetail] = useState<string | null>(null);
 
+// Benefits interactive tools
+const [benefitChecklist, setBenefitChecklist] = useState<string[]>([]);
+const [benefitCategory, setBenefitCategory] = useState("All");
+const [benefitSearch, setBenefitSearch] = useState("");
 // Jobs interactive tools
 const [jobSearch, setJobSearch] = useState("");
 const [jobLocation, setJobLocation] = useState("Andhra Pradesh");
@@ -2497,46 +2503,483 @@ case "Jobs": {
     </>
   );          
 }
-      
-        
+case "Benefits": {
+  const benefitServices = [
+    {
+      title: "Central Government Schemes",
+      description: "Explore central government welfare programmes relevant to eligible drivers.",
+      details: [
+        "Explore government welfare and social protection programmes.",
+        "Check the official eligibility requirements.",
+        "Review the benefits offered under each programme.",
+        "Use official government portals for applications."
+      ]
+    },
+    {
+      title: "Andhra Pradesh State Schemes",
+      description: "Discover state welfare programmes and official application information.",
+      details: [
+        "Explore Andhra Pradesh government welfare services.",
+        "Check whether the programme is currently accepting applications.",
+        "Review eligibility and required documents.",
+        "Use official state government websites for updates."
+      ]
+    },
+    {
+      title: "Health & Insurance Support",
+      description: "Understand available health insurance and other insurance options.",
+      details: [
+        "Understand government and private health insurance options.",
+        "Review coverage, exclusions and waiting periods.",
+        "Check eligibility for relevant health programmes.",
+        "Keep insurance documents and contact information accessible."
+      ]
+    },
+    {
+      title: "Social Security Benefits",
+      description: "Explore information about social security and worker welfare.",
+      details: [
+        "Understand social security registration options.",
+        "Explore worker welfare programmes.",
+        "Check applicable contribution and eligibility conditions.",
+        "Keep registration information updated."
+      ]
+    },
+    {
+      title: "Eligibility Guidance",
+      description: "Understand eligibility conditions and required documents.",
+      details: [
+        "Read the official eligibility conditions.",
+        "Check age and income requirements where applicable.",
+        "Review occupation and residency requirements.",
+        "Confirm the latest conditions with the relevant department."
+      ]
+    },
+    {
+      title: "Application Assistance",
+      description: "Learn how to access official application portals and support services.",
+      details: [
+        "Visit the relevant official government portal.",
+        "Read application instructions carefully.",
+        "Keep required documents ready.",
+        "Save your application reference number.",
+        "Check application status through official channels."
+      ]
+    }
+  ];
+
+  const benefitResources = [
+    {
+      name: "myScheme",
+      category: "Central Government",
+      description: "Discover government schemes based on eligibility.",
+      url: "https://www.myscheme.gov.in/"
+    },
+    {
+      name: "National Government Services Portal",
+      category: "Central Government",
+      description: "Explore government services and information.",
+      url: "https://services.india.gov.in/"
+    },
+    {
+      name: "e-Shram",
+      category: "Social Security",
+      description: "Official portal for unorganised workers.",
+      url: "https://eshram.gov.in/"
+    },
+    {
+      name: "Ayushman Bharat PM-JAY",
+      category: "Health & Insurance",
+      description: "Official information about the health assurance scheme.",
+      url: "https://pmjay.gov.in/"
+    },
+    {
+      name: "Andhra Pradesh Government",
+      category: "Andhra Pradesh",
+      description: "Official state government information.",
+      url: "https://www.ap.gov.in/"
+    },
+    {
+      name: "National Career Service",
+      category: "Worker Support",
+      description: "Government employment and career services.",
+      url: "https://www.ncs.gov.in/"
+    }
+  ];
+
+  const selectedBenefit = benefitServices.find(
+    item => item.title === benefitDetail
+  );
+
+  const filteredResources = benefitResources.filter(item => {
+    const matchesCategory =
+      benefitCategory === "All" ||
+      item.category === benefitCategory;
+
+    const matchesSearch =
+      item.name.toLowerCase().includes(benefitSearch.toLowerCase()) ||
+      item.description.toLowerCase().includes(benefitSearch.toLowerCase());
+
+    return matchesCategory && matchesSearch;
+  });
+
+  const eligibilityItems = [
+    "I have checked the scheme's official eligibility conditions",
+    "I have checked the age requirements, if applicable",
+    "I have checked the income requirements, if applicable",
+    "I have checked the occupation requirements",
+    "I have checked the required documents",
+    "I have confirmed the application process"
+  ];
+
+  const applicationItems = [
+    "Identify the correct government scheme",
+    "Read the official application instructions",
+    "Keep identity documents ready",
+    "Check address and bank details requirements",
+    "Submit the application through the official portal",
+    "Save the application acknowledgement"
+  ];
+
+  return (
+    <>
+      <section className="page-intro">
+        <ShieldCheck size={36} />
+        <h2>Every driver deserves access to support.</h2>
+        <p>
+          Discover government welfare programmes, insurance
+          information and support resources for drivers and
+          their families.
+        </p>
+      </section>
+
+      {!selectedBenefit ? (
+        <>
+          <div className="section-heading">
+            <h2>Explore Welfare & Benefits</h2>
+            <p>
+              Select a service to explore government support
+              and useful information.
+            </p>
+          </div>
+
+          <div className="feature-grid">
+            {benefitServices.map(item => (
+              <button
+                className="feature-card"
+                key={item.title}
+                onClick={() => setBenefitDetail(item.title)}
+              >
+                <div className="feature-icon blue">
+                  <ShieldCheck size={24} />
+                </div>
+
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+
+                <span className="learn-more">
+                  Learn more →
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <section className="feature-card">
+            <h3>Government Benefits Resource Directory</h3>
+
+            <p>
+              Search official government portals and support resources.
+            </p>
+
+            <input
+              className="form-input"
+              placeholder="Search schemes and resources..."
+              value={benefitSearch}
+              onChange={e => setBenefitSearch(e.target.value)}
+            />
+
+            <select
+              className="form-input"
+              value={benefitCategory}
+              onChange={e => setBenefitCategory(e.target.value)}
+            >
+              <option value="All">All categories</option>
+              <option value="Central Government">Central Government</option>
+              <option value="Andhra Pradesh">Andhra Pradesh</option>
+              <option value="Health & Insurance">Health & Insurance</option>
+              <option value="Social Security">Social Security</option>
+              <option value="Worker Support">Worker Support</option>
+            </select>
+
+            {filteredResources.map(item => (
+              <div key={item.name} style={{ margin: "16px 0" }}>
+                <h4>{item.name}</h4>
+                <p>{item.description}</p>
+
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit official resource ↗
+                </a>
+              </div>
+            ))}
+
+            {filteredResources.length === 0 && (
+              <p>No matching resources found.</p>
+            )}
+          </section>
+        </>
+      ) : (
+        <>
+          <button
+            className="primary-btn"
+            onClick={() => setBenefitDetail(null)}
+          >
+            ← Back to Benefits
+          </button>
+
+          <section className="page-intro">
+            <ShieldCheck size={32} />
+            <h2>{selectedBenefit.title}</h2>
+            <p>{selectedBenefit.description}</p>
+          </section>
+
+          <section className="feature-card">
+            <h3>Useful Information & Guidance</h3>
+
+            <ul>
+              {selectedBenefit.details.map((detail, index) => (
+                <li key={index}>{detail}</li>
+              ))}
+            </ul>
+          </section>
+
+          {benefitDetail === "Central Government Schemes" && (
+            <section className="feature-card">
+              <h3>Explore Central Government Schemes</h3>
+
+              <p>
+                Use the official myScheme portal to discover
+                schemes based on your circumstances and eligibility.
+              </p>
+
+              <a
+                href="https://www.myscheme.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-btn"
+              >
+                Explore myScheme
+              </a>
+
+              <p>
+                Scheme availability and eligibility must be
+                confirmed on the official scheme page.
+              </p>
+            </section>
+          )}
+
+          {benefitDetail === "Andhra Pradesh State Schemes" && (
+            <section className="feature-card">
+              <h3>Andhra Pradesh Government Resources</h3>
+
+              <p>
+                Explore official state government information
+                and welfare programme announcements.
+              </p>
+
+              <a
+                href="https://www.ap.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-btn"
+              >
+                Andhra Pradesh Government
+              </a>
+
+              <p>
+                Check the relevant department for current scheme
+                rules and application availability.
+              </p>
+            </section>
+          )}
+
+          {benefitDetail === "Health & Insurance Support" && (
+            <section className="feature-card">
+              <h3>Health Insurance Resources</h3>
+
+              <p>
+                Explore official information about government
+                health coverage.
+              </p>
+
+              <a
+                href="https://pmjay.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-btn"
+              >
+                Visit Ayushman Bharat PM-JAY
+              </a>
+
+              <p>
+                Eligibility and available benefits depend on
+                the applicable government criteria.
+              </p>
+
+              <a
+                href="https://www.myscheme.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Explore other government schemes ↗
+              </a>
+            </section>
+          )}
+
+          {benefitDetail === "Social Security Benefits" && (
+            <section className="feature-card">
+              <h3>e-Shram Registration Information</h3>
+
+              <p>
+                e-Shram is the Government of India's portal
+                for unorganised workers.
+              </p>
+
+              <a
+                href="https://eshram.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-btn"
+              >
+                Visit e-Shram Portal
+              </a>
+
+              <p>
+                Check registration conditions and available
+                services through the official portal.
+              </p>
+            </section>
+          )}
+
+          {benefitDetail === "Eligibility Guidance" && (
+            <section className="feature-card">
+              <h3>My Eligibility Checklist</h3>
+
+              <p>
+                Use this checklist before applying for a scheme.
+                It does not determine official eligibility.
+              </p>
+
+              {eligibilityItems.map(item => (
+                <label
+                  key={item}
+                  style={{
+                    display: "block",
+                    margin: "12px 0"
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={benefitChecklist.includes(item)}
+                    onChange={e =>
+                      setBenefitChecklist(prev =>
+                        e.target.checked
+                          ? [...prev, item]
+                          : prev.filter(value => value !== item)
+                      )
+                    }
+                  />
+                  {" "}{item}
+                </label>
+              ))}
+
+              <p>
+                Completed: {
+                  eligibilityItems.filter(item =>
+                    benefitChecklist.includes(item)
+                  ).length
+                }/{eligibilityItems.length}
+              </p>
+            </section>
+          )}
+
+          {benefitDetail === "Application Assistance" && (
+            <section className="feature-card">
+              <h3>Application Preparation Checklist</h3>
+
+              <p>
+                Organise your application preparation before
+                using an official portal.
+              </p>
+
+              {applicationItems.map(item => (
+                <label
+                  key={item}
+                  style={{
+                    display: "block",
+                    margin: "12px 0"
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={benefitChecklist.includes(item)}
+                    onChange={e =>
+                      setBenefitChecklist(prev =>
+                        e.target.checked
+                          ? [...prev, item]
+                          : prev.filter(value => value !== item)
+                      )
+                    }
+                  />
+                  {" "}{item}
+                </label>
+              ))}
+
+              <p>
+                Completed: {
+                  applicationItems.filter(item =>
+                    benefitChecklist.includes(item)
+                  ).length
+                }/{applicationItems.length}
+              </p>
+
+              <a
+                href="https://services.india.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-btn"
+              >
+                Explore Government Services
+              </a>
+            </section>
+          )}
+
+          <section className="feature-card">
+            <h3>Important Benefits Disclaimer</h3>
+
+            <p>
+              DriverCare AI provides general information about
+              government programmes. It does not approve
+              applications, determine eligibility or guarantee
+              benefits. Always confirm current rules, documents
+              and application status through the relevant
+              government department.
+            </p>
+          </section>
+        </>
+      )}
+    </>
+  );
+}     
         
 
         
 
     
-case "Benefits":
-  return (
-    <PageContent
-      title="Every driver deserves access to support."
-      intro="Discover government welfare programmes, insurance information and support resources for drivers and their families."
-      items={[
-        [
-          "Central Government Schemes",
-          "Explore central government welfare programmes relevant to eligible drivers."
-        ],
-        [
-          "Andhra Pradesh State Schemes",
-          "Discover state welfare programmes and official application information."
-        ],
-        [
-          "Health & Insurance Support",
-          "Understand available health insurance and other insurance options."
-        ],
-        [
-          "Social Security Benefits",
-          "Explore information about social security and worker welfare."
-        ],
-        [
-          "Eligibility Guidance",
-          "Understand eligibility conditions and required documents."
-        ],
-        [
-          "Application Assistance",
-          "Learn how to access official application portals and support services."
-        ]
-      ]}
-    />
-  );
+
         
         
 case "Documents":
