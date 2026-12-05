@@ -2814,20 +2814,22 @@ case "Benefits": {
                 Explore official information about government
                 health coverage.
               </p>
-
               <a
-                href="https://pmjay.gov.in/"
+                href="https://nha.gov.in/"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="primary-btn"
-              >
-                Visit Ayushman Bharat PM-JAY
-              </a>
+               rel="noopener noreferrer"
+               className="primary-btn"
+             >
+           Visit National Health Authority (NHA)
+          <ArrowUpRight size={18} />
+         </a>
 
-              <p>
-                Eligibility and available benefits depend on
-                the applicable government criteria.
-              </p>
+<p>
+  Eligibility and available benefits depend on
+  the applicable government criteria.
+</p>
+
+              
 
               <a
                 href="https://www.myscheme.gov.in/"
