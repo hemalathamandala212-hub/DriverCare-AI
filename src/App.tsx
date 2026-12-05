@@ -314,22 +314,50 @@ case "Health Care":
       ]}
     />
   );
+      
         
+case "Rest & Sleep":
+  return (
+    <PageContent
+      title="Rest well. Travel safely."
+      intro="Every driver deserves adequate rest, comfortable facilities and awareness about fatigue."
+      items={[
+        [
+          "Driver Rest Facilities",
+          "Discover information about available driver rest centres."
+        ],
+        [
+          "Clean Washrooms",
+          "Find information about accessible and hygienic washroom facilities."
+        ],
+        [
+          "Sleep Awareness",
+          "Understand the importance of sufficient and quality sleep."
+        ],
+        [
+          "Fatigue Awareness",
+          "Recognise fatigue and understand why driving while tired is unsafe."
+        ],
+        [
+          "Journey Break Planning",
+          "Learn about planning regular breaks during long journeys."
+        ],
+        [
+          "Rest Stop Information",
+          "Explore information about suitable places to pause and rest."
+        ],
+        [
+          "Healthy Sleep Habits",
+          "Learn about maintaining a consistent and healthy sleep routine."
+        ],
+        [
+          "Driver Wellbeing",
+          "Understand how adequate rest supports physical and mental wellbeing."
+        ]
+      ]}
+    />
+  );
         
-
-      case "Rest & Sleep":
-        return (
-          <PageContent
-            title="Rest is not a luxury. It is a necessity."
-            intro="Every driver deserves a safe place to rest and recover."
-            items={[
-              ["Rest Facilities", "Discover verified rest facilities."],
-              ["Clean Washrooms", "Find clean and accessible facilities."],
-              ["Sleep Awareness", "Understand the importance of adequate sleep."],
-              ["Break Planning", "Plan safe breaks during journeys."]
-            ]}
-          />
-        );
 
     
         
