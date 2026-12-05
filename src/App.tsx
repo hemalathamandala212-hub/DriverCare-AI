@@ -135,6 +135,15 @@ const [healthChecklist, setHealthChecklist] = useState<string[]>([]);
 const [insuranceType, setInsuranceType] = useState("Family Health Insurance");
 const [healthQuestion, setHealthQuestion] = useState("");
 const [healthAnswer, setHealthAnswer] = useState("");
+  // Rest & Sleep navigation
+const [restDetail, setRestDetail] = useState<string | null>(null);
+
+// Rest & Sleep tools
+const [restReminders, setRestReminders] = useState<string[]>([]);
+const [newRestReminder, setNewRestReminder] = useState("");
+const [restChecklist, setRestChecklist] = useState<string[]>([]);
+const [journeyHours, setJourneyHours] = useState("4");
+const [restNotes, setRestNotes] = useState("");
 // Family emergency contacts
 const [familyContacts, setFamilyContacts] = useState<
   { name: string; phone: string; relation: string }[]
@@ -231,6 +240,20 @@ function askHealthQuestion(e: FormEvent<HTMLFormElement>) {
     );
   }
 }
+  // Rest & Sleep functions
+function addRestReminder(e: FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+
+  if (!newRestReminder.trim()) return;
+
+  setRestReminders(prev => [...prev, newRestReminder.trim()]);
+  setNewRestReminder("");
+}
+
+function removeRestReminder(index: number) {
+  setRestReminders(prev => prev.filter((_, i) => i !== index));
+}
+  
   function askAssistant(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
@@ -1248,51 +1271,434 @@ case "Health Care": {
     </>
   );
 }
-        
-case "Rest & Sleep":
-  return (
-    <PageContent
-      title="Rest well. Travel safely."
-      intro="Every driver deserves adequate rest, comfortable facilities and awareness about fatigue."
-      items={[
-        [
-          "Driver Rest Facilities",
-          "Discover information about available driver rest centres."
-        ],
-        [
-          "Clean Washrooms",
-          "Find information about accessible and hygienic washroom facilities."
-        ],
-        [
-          "Sleep Awareness",
-          "Understand the importance of sufficient and quality sleep."
-        ],
-        [
-          "Fatigue Awareness",
-          "Recognise fatigue and understand why driving while tired is unsafe."
-        ],
-        [
-          "Journey Break Planning",
-          "Learn about planning regular breaks during long journeys."
-        ],
-        [
-          "Rest Stop Information",
-          "Explore information about suitable places to pause and rest."
-        ],
-        [
-          "Healthy Sleep Habits",
-          "Learn about maintaining a consistent and healthy sleep routine."
-        ],
-        [
-          "Driver Wellbeing",
-          "Understand how adequate rest supports physical and mental wellbeing."
-        ]
-      ]}
-    />
-  );
-        
+case "Rest & Sleep": {
+  const restServices = [
+    {
+      title: "Driver Rest Facilities",
+      description: "Discover information about available driver rest centres.",
+      details: [
+        "Look for designated rest areas along your route.",
+        "Check available facilities before planning your stop.",
+        "Prefer safe and authorised places to rest.",
+        "Check opening hours and availability."
+      ]
+    },
+    {
+      title: "Clean Washrooms",
+      description: "Find information about accessible and hygienic washroom facilities.",
+      details: [
+        "Prefer clean and maintained public washrooms.",
+        "Check whether facilities are accessible.",
+        "Use available handwashing facilities.",
+        "Report serious hygiene concerns to the facility operator."
+      ]
+    },
+    {
+      title: "Sleep Awareness",
+      description: "Understand the importance of sufficient and quality sleep.",
+      details: [
+        "Maintain a regular sleep schedule.",
+        "Allow sufficient time for sleep.",
+        "Avoid starting a journey when sleepy.",
+        "Seek medical advice if sleep difficulties continue."
+      ]
+    },
+    {
+      title: "Fatigue Awareness",
+      description: "Recognise fatigue and understand why driving while tired is unsafe.",
+      details: [
+        "Notice difficulty concentrating.",
+        "Pay attention to repeated yawning and tiredness.",
+        "Do not ignore signs of sleepiness.",
+        "Stop somewhere safe and rest before continuing."
+      ]
+    },
+    {
+      title: "Journey Break Planning",
+      description: "Learn about planning regular breaks during long journeys.",
+      details: [
+        "Plan rest stops before starting a long journey.",
+        "Take breaks at suitable and safe locations.",
+        "Do not continue driving when fatigued.",
+        "Allow additional time for unexpected delays."
+      ]
+    },
+    {
+      title: "Rest Stop Information",
+      description: "Explore information about suitable places to pause and rest.",
+      details: [
+        "Choose authorised and safe stopping places.",
+        "Check parking and washroom availability.",
+        "Look for food and drinking-water facilities.",
+        "Check route conditions before continuing."
+      ]
+    },
+    {
+      title: "Healthy Sleep Habits",
+      description: "Learn about maintaining a consistent and healthy sleep routine.",
+      details: [
+        "Try to sleep and wake at consistent times.",
+        "Create a comfortable sleeping environment.",
+        "Reduce distractions before bedtime.",
+        "Seek professional advice about persistent sleep problems."
+      ]
+    },
+    {
+      title: "Driver Wellbeing",
+      description: "Understand how adequate rest supports physical and mental wellbeing.",
+      details: [
+        "Give yourself enough time to recover between journeys.",
+        "Maintain a balanced daily routine.",
+        "Stay connected with family and friends.",
+        "Seek support when work-related stress becomes difficult."
+      ]
+    }
+  ];
 
-    
+  const selectedRest = restServices.find(
+    item => item.title === restDetail
+  );
+
+  return (
+    <>
+      <section className="page-intro">
+        <Moon size={36} />
+        <h2>Rest well. Travel safely.</h2>
+        <p>
+          Every driver deserves adequate rest, comfortable facilities
+          and awareness about fatigue.
+        </p>
+      </section>
+
+      {!selectedRest ? (
+        <>
+          <div className="section-heading">
+            <h2>Explore Rest & Sleep Services</h2>
+            <p>Select a service to explore useful information and tools.</p>
+          </div>
+
+          <div className="feature-grid">
+            {restServices.map(item => (
+              <button
+                className="feature-card"
+                key={item.title}
+                onClick={() => setRestDetail(item.title)}
+              >
+                <div className="feature-icon blue">
+                  <Moon size={24} />
+                </div>
+
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+
+                <span className="learn-more">
+                  Learn more →
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <section className="feature-card">
+            <h3>My Rest Checklist</h3>
+            <p>Track your rest and journey preparation tasks.</p>
+
+            {[
+              "Plan a safe rest stop",
+              "Check washroom availability",
+              "Allow sufficient sleep time",
+              "Check my fatigue level before driving",
+              "Plan suitable journey breaks",
+              "Keep drinking water available"
+            ].map(item => (
+              <label
+                key={item}
+                style={{
+                  display: "flex",
+                  gap: "10px",
+                  margin: "12px 0",
+                  alignItems: "center"
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={restChecklist.includes(item)}
+                  onChange={e => {
+                    setRestChecklist(prev =>
+                      e.target.checked
+                        ? [...prev, item]
+                        : prev.filter(value => value !== item)
+                    );
+                  }}
+                />
+                {item}
+              </label>
+            ))}
+
+            <p>
+              Completed: {restChecklist.length}/6
+            </p>
+          </section>
+        </>
+      ) : (
+        <>
+          <button
+            className="primary-btn"
+            onClick={() => setRestDetail(null)}
+          >
+            ← Back to Rest & Sleep
+          </button>
+
+          <section className="page-intro">
+            <Moon size={32} />
+            <h2>{selectedRest.title}</h2>
+            <p>{selectedRest.description}</p>
+          </section>
+
+          <section className="feature-card">
+            <h3>Useful Information & Guidance</h3>
+
+            <ul>
+              {selectedRest.details.map((detail, index) => (
+                <li key={index}>{detail}</li>
+              ))}
+            </ul>
+          </section>
+
+          {restDetail === "Driver Rest Facilities" && (
+            <section className="feature-card">
+              <h3>Find Driver Rest Facilities</h3>
+
+              <p>
+                Search for rest facilities and roadside amenities
+                along your route.
+              </p>
+
+              <a
+                href="https://www.google.com/maps/search/driver+rest+areas+near+me/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-btn"
+              >
+                Find Rest Facilities
+              </a>
+            </section>
+          )}
+
+          {restDetail === "Clean Washrooms" && (
+            <section className="feature-card">
+              <h3>Find Public Washrooms</h3>
+
+              <p>
+                Search for public washrooms and sanitation facilities.
+              </p>
+
+              <a
+                href="https://www.google.com/maps/search/public+toilets+near+me/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-btn"
+              >
+                Find Nearby Washrooms
+              </a>
+            </section>
+          )}
+
+          {restDetail === "Sleep Awareness" && (
+            <section className="feature-card">
+              <h3>Sleep Awareness Checklist</h3>
+
+              {[
+                "Maintain a regular sleep schedule",
+                "Allow enough time for sleep",
+                "Create a comfortable sleep environment",
+                "Avoid driving when sleepy",
+                "Seek professional advice if sleep problems persist"
+              ].map(item => (
+                <label
+                  key={item}
+                  style={{ display: "block", margin: "12px 0" }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={restChecklist.includes(item)}
+                    onChange={e =>
+                      setRestChecklist(prev =>
+                        e.target.checked
+                          ? [...prev, item]
+                          : prev.filter(value => value !== item)
+                      )
+                    }
+                  />
+                  {" "}{item}
+                </label>
+              ))}
+            </section>
+          )}
+
+          {restDetail === "Fatigue Awareness" && (
+            <section className="feature-card">
+              <h3>Recognise Fatigue</h3>
+
+              <p>
+                Fatigue can affect attention, judgement and safe driving.
+              </p>
+
+              <ul>
+                <li>Difficulty concentrating</li>
+                <li>Repeated yawning</li>
+                <li>Heavy eyelids or sleepiness</li>
+                <li>Difficulty remembering recent parts of a journey</li>
+              </ul>
+
+              <h4>Important Safety Reminder</h4>
+              <p>
+                If you feel sleepy, stop at a safe authorised location.
+                Do not rely on music, caffeine or open windows to make
+                unsafe driving safe.
+              </p>
+            </section>
+          )}
+
+          {restDetail === "Journey Break Planning" && (
+            <section className="feature-card">
+              <h3>Journey Break Planner</h3>
+
+              <p>Enter your planned journey duration in hours.</p>
+
+              <select
+                value={journeyHours}
+                onChange={e => setJourneyHours(e.target.value)}
+                className="form-input"
+              >
+                <option value="2">2 hours</option>
+                <option value="3">3 hours</option>
+                <option value="4">4 hours</option>
+                <option value="5">5 hours</option>
+                <option value="6">6 hours</option>
+                <option value="8">8 hours</option>
+                <option value="10">10 hours</option>
+              </select>
+
+              <h4>Journey planning information</h4>
+
+              <p>
+                Planned journey duration: {journeyHours} hours.
+              </p>
+
+              <p>
+                Plan suitable rest stops in advance. Take breaks
+                whenever needed and never continue driving while tired.
+                This is a planning aid, not a determination that a
+                particular driving duration is safe.
+              </p>
+            </section>
+          )}
+
+          {restDetail === "Rest Stop Information" && (
+            <section className="feature-card">
+              <h3>Find Rest Stops</h3>
+
+              <p>
+                Search for suitable stopping places, parking areas
+                and roadside amenities.
+              </p>
+
+              <a
+                href="https://www.google.com/maps/search/rest+stops+near+me/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-btn"
+              >
+                Search Rest Stops
+              </a>
+
+              <p>
+                Check whether the location is authorised and safe
+                before stopping.
+              </p>
+            </section>
+          )}
+
+          {restDetail === "Healthy Sleep Habits" && (
+            <section className="feature-card">
+              <h3>My Sleep Routine Notes</h3>
+
+              <p>
+                Write down healthy sleep habits you want to practise.
+              </p>
+
+              <textarea
+                className="form-input"
+                rows={5}
+                placeholder="Write your sleep routine notes..."
+                value={restNotes}
+                onChange={e => setRestNotes(e.target.value)}
+              />
+
+              <p>
+                Notes are temporary and remain only in the current
+                app session.
+              </p>
+            </section>
+          )}
+
+          {restDetail === "Driver Wellbeing" && (
+            <section className="feature-card">
+              <h3>Driver Wellbeing Reminders</h3>
+
+              <form onSubmit={addRestReminder}>
+                <input
+                  type="text"
+                  className="form-input"
+                  placeholder="Add a personal reminder..."
+                  value={newRestReminder}
+                  onChange={e => setNewRestReminder(e.target.value)}
+                />
+
+                <button type="submit" className="primary-btn">
+                  <Plus size={16} /> Add Reminder
+                </button>
+              </form>
+
+              {restReminders.map((item, index) => (
+                <div
+                  key={`${item}-${index}`}
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    marginTop: "12px",
+                    gap: "10px"
+                  }}
+                >
+                  <span>{item}</span>
+
+                  <button
+                    className="primary-btn"
+                    onClick={() => removeRestReminder(index)}
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))}
+            </section>
+          )}
+
+          <section className="feature-card">
+            <h3>DriverCare Safety Reminder</h3>
+
+            <p>
+              Rest and sleep information is educational. Always
+              prioritise safety, follow applicable driving rules,
+              and stop driving when fatigued.
+            </p>
+          </section>
+        </>
+      )}
+    </>
+  );
+}
+        
         
 case "Income":
   return (
