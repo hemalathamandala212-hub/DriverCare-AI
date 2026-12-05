@@ -414,3 +414,173 @@ function App() {
 
         <p className="nav-title">EXPLORE</p>
         
+        <nav className="nav-list">
+          <div className="section-search">
+            <Search size={17} />
+            <input
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              placeholder="Search sections..."
+            />
+          </div>
+
+          {filteredNavigation.map(item => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.name}
+                className={`nav-item ${page === item.name ? "active" : ""}`}
+                onClick={() => openPage(item.name)}
+              >
+                <Icon size={19} />
+                <span>{item.name}</span>
+              </button>
+            );
+          })}
+
+          {filteredNavigation.length === 0 && (
+            <p>No sections found.</p>
+          )}
+        </nav>
+
+        <div className="sidebar-footer">
+          <Heart size={17} />
+          <span>Every Driver Matters.</span>
+        </div>
+      </aside>
+
+      {menu && (
+        <button
+          className="sidebar-overlay"
+          onClick={() => setMenu(false)}
+          aria-label="Close navigation"
+        />
+      )}
+
+      <main className="main-content">
+        <header className="topbar">
+          <button
+            className="menu-toggle"
+            onClick={() => setMenu(true)}
+            aria-label="Open menu"
+          >
+            <Menu size={23} />
+          </button>
+
+          <div className="topbar-title">
+            <h1>{page}</h1>
+            <p>{descriptions[page]}</p>
+          </div>
+
+          <div className="topbar-badge">
+            <ShieldCheck size={17} />
+            Public Access
+          </div>
+        </header>
+
+        <div className="content">
+          {renderPage()}
+        </div>
+
+        <footer className="footer">
+          <HeartHandshake size={19} />
+          <p>
+            DriverCare AI © 2026. Care Beyond the Road.
+          </p>
+        </footer>
+      </main>
+
+      {showForm && (
+        <div className="modal-overlay">
+          <div className="transaction-modal">
+            <button
+              className="modal-close"
+              onClick={() => setShowForm(false)}
+              aria-label="Close form"
+            >
+              <X size={21} />
+            </button>
+
+            <h2>Add Transaction</h2>
+            <p>Record your income or everyday expenses.</p>
+
+            <form onSubmit={addTransaction}>
+              <label htmlFor="transaction-kind">
+                Transaction type
+              </label>
+
+              <select
+                id="transaction-kind"
+                value={kind}
+                onChange={e =>
+                  setKind(e.target.value as "income" | "expense")
+                }
+              >
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+
+              <label htmlFor="transaction-amount">
+                Amount (₹)
+              </label>
+
+              <input
+                id="transaction-amount"
+                type="number"
+                min="0.01"
+                step="0.01"
+                value={amount}
+                onChange={e => setAmount(e.target.value)}
+                placeholder="Enter amount"
+                required
+              />
+
+              <button className="primary-btn" type="submit">
+                <Plus size={18} />
+                Save Transaction
+              </button>
+
+              <button
+                className="secondary-btn"
+                type="button"
+                onClick={() => setShowForm(false)}
+              >
+                Cancel
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Stat({
+  title,
+  value,
+  icon: Icon
+}: {
+  title: string;
+  value: number;
+  icon: typeof Wallet;
+}) {
+  return (
+    <div className="stat-card">
+      <div className="stat-icon">
+        <Icon size={23} />
+      </div>
+      <div>
+        <p>{title}</p>
+        <h3>
+          ₹{value.toLocaleString("en-IN", {
+            maximumFractionDigits: 2
+          })}
+        </h3>
+      </div>
+    </div>
+  );
+}
+
+export default App;
+  
+        
