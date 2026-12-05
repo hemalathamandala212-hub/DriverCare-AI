@@ -417,20 +417,41 @@ case "Benefits":
     />
   );
         
-
-      case "Documents":
-        return (
-          <PageContent
-            title="Your documents, organised."
-            intro="Keep track of important vehicle and driving documents."
-            items={[
-              ["Driving Licence", "Track licence validity."],
-              ["Vehicle Insurance", "Remember insurance renewal dates."],
-              ["PUC Certificate", "Track pollution certificate validity."],
-              ["Vehicle Registration", "Keep registration information organised."]
-            ]}
-          />
-        );
+        
+case "Documents":
+  return (
+    <PageContent
+      title="Your documents. Your responsibility. Our guidance."
+      intro="Keep important driving and vehicle documents organised and stay aware of renewal requirements."
+      items={[
+        [
+          "Driving Licence",
+          "Keep track of driving licence details and validity."
+        ],
+        [
+          "Vehicle Registration Certificate",
+          "Organise your vehicle registration information."
+        ],
+        [
+          "Vehicle Insurance",
+          "Track insurance details and renewal dates."
+        ],
+        [
+          "PUC Certificate",
+          "Keep pollution certificate information organised."
+        ],
+        [
+          "Permit & Fitness Certificate",
+          "Understand applicable vehicle permit and fitness requirements."
+        ],
+        [
+          "Document Renewal Reminders",
+          "Stay aware of upcoming document expiry and renewal dates."
+        ]
+      ]}
+    />
+  );
+        
 
       case "Safety":
         return (
