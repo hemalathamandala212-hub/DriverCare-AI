@@ -452,20 +452,49 @@ case "Documents":
     />
   );
         
-
-      case "Safety":
-        return (
-          <PageContent
-            title="Every driver's safety matters."
-            intro="Prepare before emergencies happen."
-            items={[
-              ["Emergency Contacts", "Organise trusted emergency contacts."],
-              ["Roadside Assistance", "Find verified roadside assistance providers."],
-              ["Hospital Discovery", "Find nearby medical facilities."],
-              ["Road Safety", "Learn safe driving practices."]
-            ]}
-          />
-        );
+        
+case "Safety":
+  return (
+    <PageContent
+      title="Every journey deserves a safe return."
+      intro="Helping drivers prepare for emergencies, understand road safety and access reliable assistance."
+      items={[
+        [
+          "Road Safety Awareness",
+          "Learn about traffic rules, safe driving practices and responsible road use."
+        ],
+        [
+          "Emergency Contacts",
+          "Keep important family and emergency contact information accessible."
+        ],
+        [
+          "Roadside Assistance",
+          "Find information about vehicle breakdown support and assistance services."
+        ],
+        [
+          "Hospital & Medical Support",
+          "Identify nearby hospitals and emergency medical facilities."
+        ],
+        [
+          "Accident Assistance Guidance",
+          "Understand basic steps for seeking help and reporting road incidents."
+        ],
+        [
+          "Vehicle Safety Checks",
+          "Learn about routine vehicle maintenance and safety inspections."
+        ],
+        [
+          "Driver Safety Education",
+          "Explore information about fatigue awareness, visibility and defensive driving."
+        ],
+        [
+          "Emergency Preparedness",
+          "Learn how to prepare important contacts and emergency information before travelling."
+        ]
+      ]}
+    />
+  );
+        
 
       case "AI Assistant":
         return (
